@@ -73,23 +73,21 @@ export default function CataloguePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-tint/35 via-white to-white">
-      {/* Header Banner */}
-      <section className="bg-navy text-white py-12 border-b border-aqua/20">
+    <div className="min-h-screen bg-surface">
+      <section className="bg-navy text-white py-12 border-b border-coral/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl sm:text-4xl font-extrabold">{dict.catalogue.title}</h1>
-          <p className="mt-2 text-sm sm:text-base text-white/75 max-w-2xl">
+          <p className="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl">
             {dict.catalogue.subtitle}
           </p>
         </div>
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        {/* Search & Filter Controls */}
-        <div className="rounded-2xl glass-card p-4 sm:p-5 space-y-4">
+        <div className="rounded-2xl bg-white border border-navy/10 shadow-glass p-4 sm:p-5 space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
             <div className="md:col-span-6 relative">
-              <Search className="w-4 h-4 text-medical absolute left-3.5 top-3.5" />
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
               <input
                 type="text"
                 value={query}
@@ -98,13 +96,13 @@ export default function CataloguePage() {
                   setPage(1);
                 }}
                 placeholder={dict.catalogue.searchPlaceholder}
-                className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-medical/25 bg-white text-sm text-navy focus:outline-none focus:ring-2 focus:ring-aqua"
+                className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-navy/15 bg-white text-sm text-navy focus:outline-none focus:ring-2 focus:ring-crimson/40"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => updateFilter({ q: '' })}
-                  className="absolute right-3 top-3 text-navy/50 hover:text-navy"
+                  className="absolute right-3 top-3 text-slate-400 hover:text-navy"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -112,11 +110,11 @@ export default function CataloguePage() {
             </div>
 
             <div className="md:col-span-4 relative">
-              <Filter className="w-4 h-4 text-medical absolute left-3.5 top-3.5 pointer-events-none" />
+              <Filter className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5 pointer-events-none" />
               <select
                 value={category}
                 onChange={(e) => updateFilter({ cat: e.target.value })}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-medical/25 bg-white text-sm text-navy focus:outline-none focus:ring-2 focus:ring-aqua"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-navy/15 bg-white text-sm text-navy focus:outline-none focus:ring-2 focus:ring-crimson/40"
               >
                 <option value="all">{dict.catalogue.allCategories} ({visibleCategories.length})</option>
                 {visibleCategories.map((c) => (
@@ -132,7 +130,7 @@ export default function CataloguePage() {
                 <button
                   type="button"
                   onClick={() => updateFilter({ q: '', discipline: 'all', cat: 'all' })}
-                  className="w-full py-2.5 px-3 rounded-xl bg-tint/80 hover:bg-aqua/40 text-navy text-xs font-bold"
+                  className="w-full py-2.5 px-3 rounded-xl bg-rose-tint hover:bg-crimson hover:text-white text-crimson text-xs font-bold transition-colors"
                 >
                   {dict.catalogue.clearFilters}
                 </button>
@@ -140,7 +138,6 @@ export default function CataloguePage() {
             </div>
           </div>
 
-          {/* Discipline Pills */}
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
@@ -148,7 +145,7 @@ export default function CataloguePage() {
               className={`px-3 py-1.5 rounded-full text-xs font-bold transition-colors ${
                 discipline === 'all'
                   ? 'bg-navy text-white'
-                  : 'bg-white text-navy/75 border border-medical/20 hover:bg-tint/60'
+                  : 'bg-surface text-slate-700 border border-navy/10 hover:bg-rose-tint hover:text-crimson'
               }`}
             >
               {dict.catalogue.allDisciplines}
@@ -160,8 +157,8 @@ export default function CataloguePage() {
                 onClick={() => updateFilter({ discipline: d.id, cat: 'all' })}
                 className={`px-3 py-1.5 rounded-full text-xs font-bold transition-colors ${
                   discipline === d.id
-                    ? 'bg-medical text-white'
-                    : 'bg-white text-navy/75 border border-medical/20 hover:bg-tint/60'
+                    ? 'bg-crimson text-white'
+                    : 'bg-surface text-slate-700 border border-navy/10 hover:bg-rose-tint hover:text-crimson'
                 }`}
               >
                 {d.name}
@@ -170,8 +167,7 @@ export default function CataloguePage() {
           </div>
         </div>
 
-        {/* Count Bar */}
-        <div className="flex items-center justify-between text-xs font-semibold text-navy/70">
+        <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
           <span>
             {dict.catalogue.showing} <strong className="text-navy">{paginated.length}</strong>{' '}
             {dict.catalogue.of} <strong className="text-navy">{filtered.length}</strong>{' '}
@@ -182,20 +178,19 @@ export default function CataloguePage() {
           </span>
         </div>
 
-        {/* Grid */}
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {Array.from({ length: 8 }).map((_, i) => (
-              <div key={i} className="h-80 rounded-2xl bg-tint/40 animate-pulse" />
+              <div key={i} className="h-80 rounded-2xl bg-slate-200/70 animate-pulse" />
             ))}
           </div>
         ) : paginated.length === 0 ? (
-          <div className="rounded-3xl glass-card p-12 text-center space-y-4">
-            <p className="text-sm font-semibold text-navy/75">{dict.catalogue.noResults}</p>
+          <div className="rounded-3xl bg-white border border-navy/10 shadow-glass p-12 text-center space-y-4">
+            <p className="text-sm font-semibold text-slate-600">{dict.catalogue.noResults}</p>
             <button
               type="button"
               onClick={() => updateFilter({ q: '', discipline: 'all', cat: 'all' })}
-              className="px-5 py-2.5 rounded-xl bg-navy text-white text-xs font-bold"
+              className="px-5 py-2.5 rounded-xl bg-crimson text-white text-xs font-bold"
             >
               {dict.catalogue.clearFilters}
             </button>
@@ -208,7 +203,6 @@ export default function CataloguePage() {
           </div>
         )}
 
-        {/* Pagination */}
         {totalPages > 1 && (
           <div className="flex items-center justify-center gap-2 pt-6">
             <button
@@ -218,7 +212,7 @@ export default function CataloguePage() {
                 setPage((p) => Math.max(1, p - 1));
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="inline-flex items-center gap-1 px-4 py-2 rounded-xl border border-medical/25 bg-white text-xs font-bold text-navy disabled:opacity-40 hover:bg-tint/50"
+              className="inline-flex items-center gap-1 px-4 py-2 rounded-xl border border-navy/15 bg-white text-xs font-bold text-navy disabled:opacity-40 hover:bg-surface"
             >
               <ChevronLeft className="w-4 h-4" /> Prev
             </button>
@@ -232,7 +226,7 @@ export default function CataloguePage() {
                 setPage((p) => Math.min(totalPages, p + 1));
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="inline-flex items-center gap-1 px-4 py-2 rounded-xl border border-medical/25 bg-white text-xs font-bold text-navy disabled:opacity-40 hover:bg-tint/50"
+              className="inline-flex items-center gap-1 px-4 py-2 rounded-xl border border-navy/15 bg-white text-xs font-bold text-navy disabled:opacity-40 hover:bg-surface"
             >
               Next <ChevronRight className="w-4 h-4" />
             </button>

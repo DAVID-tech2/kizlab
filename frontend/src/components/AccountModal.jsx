@@ -6,7 +6,7 @@ import { useLanguage } from '../context/LanguageContext';
 export default function AccountModal() {
   const { authModalOpen, setAuthModalOpen, signInEmail, signUpEmail, signInGoogle } = useAuth();
   const { dict } = useLanguage();
-  const [mode, setMode] = useState('signin'); // 'signin' | 'signup'
+  const [mode, setMode] = useState('signin');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -48,12 +48,12 @@ export default function AccountModal() {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/55 backdrop-blur-sm">
-      <div className="relative w-full max-w-md rounded-3xl bg-white/95 backdrop-blur-xl shadow-glass-lg border border-aqua/40 p-6 sm:p-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/60 backdrop-blur-sm">
+      <div className="relative w-full max-w-md rounded-3xl bg-white/95 backdrop-blur-xl shadow-glass-lg border border-navy/15 p-6 sm:p-8">
         <button
           type="button"
           onClick={() => setAuthModalOpen(false)}
-          className="absolute top-4 right-4 w-9 h-9 rounded-full bg-tint/70 hover:bg-aqua/30 flex items-center justify-center text-navy"
+          className="absolute top-4 right-4 w-9 h-9 rounded-full bg-surface hover:bg-rose-tint flex items-center justify-center text-navy hover:text-crimson"
           aria-label="Close"
         >
           <X className="w-4 h-4" />
@@ -63,18 +63,17 @@ export default function AccountModal() {
           <img
             src="/kizlab-logo.jpg"
             alt="KIZLAB"
-            className="w-11 h-11 rounded-xl object-contain border border-medical/15 p-1 bg-white"
+            className="w-11 h-11 rounded-xl object-contain border border-navy/10 p-1 bg-white"
           />
           <div>
             <h2 className="text-xl font-extrabold text-navy">
               {mode === 'signin' ? dict.account.signIn : dict.account.createAccount}
             </h2>
-            <p className="text-xs text-medical font-semibold">KIZLAB Account</p>
+            <p className="text-xs text-crimson font-semibold">KIZLAB Account</p>
           </div>
         </div>
 
-        {/* Mode Tabs */}
-        <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-tint/60 border border-aqua/30 mb-5">
+        <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-surface border border-navy/10 mb-5">
           <button
             type="button"
             onClick={() => {
@@ -82,7 +81,7 @@ export default function AccountModal() {
               setError('');
             }}
             className={`py-2 rounded-lg text-xs font-bold transition-colors ${
-              mode === 'signin' ? 'bg-navy text-white shadow-sm' : 'text-navy/75 hover:text-navy'
+              mode === 'signin' ? 'bg-navy text-white shadow-sm' : 'text-slate-600 hover:text-navy'
             }`}
           >
             {dict.account.signIn}
@@ -94,7 +93,7 @@ export default function AccountModal() {
               setError('');
             }}
             className={`py-2 rounded-lg text-xs font-bold transition-colors ${
-              mode === 'signup' ? 'bg-navy text-white shadow-sm' : 'text-navy/75 hover:text-navy'
+              mode === 'signup' ? 'bg-navy text-white shadow-sm' : 'text-slate-600 hover:text-navy'
             }`}
           >
             {dict.account.createAccount}
@@ -102,7 +101,7 @@ export default function AccountModal() {
         </div>
 
         {error && (
-          <div className="mb-4 px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium">
+          <div className="mb-4 px-3.5 py-2.5 rounded-xl bg-rose-tint border border-coral text-xs text-crimson font-medium">
             {error}
           </div>
         )}
@@ -114,13 +113,13 @@ export default function AccountModal() {
                 {dict.account.fullName}
               </label>
               <div className="relative">
-                <User className="w-4 h-4 text-medical absolute left-3.5 top-3" />
+                <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-medical/25 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-aqua"
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-navy/15 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-crimson/40"
                   placeholder="Dr. Sarah Namukasa"
                 />
               </div>
@@ -132,13 +131,13 @@ export default function AccountModal() {
               {dict.account.email}
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-medical absolute left-3.5 top-3" />
+              <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-medical/25 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-aqua"
+                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-navy/15 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-crimson/40"
                 placeholder="name@hospital.org"
               />
             </div>
@@ -149,14 +148,14 @@ export default function AccountModal() {
               {dict.account.password}
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-medical absolute left-3.5 top-3" />
+              <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
               <input
                 type="password"
                 required
                 minLength={6}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-medical/25 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-aqua"
+                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-navy/15 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-crimson/40"
                 placeholder="••••••••"
               />
             </div>
@@ -165,7 +164,7 @@ export default function AccountModal() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3 rounded-xl bg-navy hover:bg-medical text-white text-sm font-bold transition-colors disabled:opacity-60"
+            className="w-full py-3 rounded-xl bg-crimson hover:bg-crimson-dark text-white text-sm font-bold transition-colors disabled:opacity-60"
           >
             {submitting
               ? '...'
@@ -176,16 +175,16 @@ export default function AccountModal() {
         </form>
 
         <div className="my-4 flex items-center gap-3">
-          <div className="h-px flex-1 bg-medical/15" />
-          <span className="text-[11px] font-semibold text-navy/50 uppercase">or</span>
-          <div className="h-px flex-1 bg-medical/15" />
+          <div className="h-px flex-1 bg-navy/10" />
+          <span className="text-[11px] font-semibold text-slate-400 uppercase">or</span>
+          <div className="h-px flex-1 bg-navy/10" />
         </div>
 
         <button
           type="button"
           disabled={submitting}
           onClick={handleGoogle}
-          className="w-full py-2.5 px-4 rounded-xl border border-medical/25 hover:bg-tint/50 text-navy text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+          className="w-full py-2.5 px-4 rounded-xl border border-navy/15 hover:bg-surface text-navy text-xs font-bold flex items-center justify-center gap-2 transition-colors"
         >
           <svg className="w-4 h-4" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />

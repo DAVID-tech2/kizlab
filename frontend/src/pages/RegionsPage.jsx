@@ -1,22 +1,25 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2, CheckCircle2, Globe2, Truck } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { CountryFlag } from '../components/CountryFlag';
 
 const DESTINATIONS = [
   {
+    flag: 'CD',
     country: 'Democratic Republic of the Congo (DRC)',
     badge: 'Cross-Border Supply from Uganda HQ',
-    corridors: 'Supplied from Kampala into Goma, Bukavu, Beni, Bunia, Lubumbashi & Kinshasa',
+    corridors: 'Dispatched from Uganda to Goma, Bukavu, Beni, Bunia, Lubumbashi & Kinshasa',
     highlights: [
       'Direct institutional export and freight coordination managed from our Uganda headquarters',
-      'Bilingual (Français & English) technical quotations, user manuals, and remote/on-site support',
+      'Bilingual (Français & English) technical quotations, user manuals, and technical support',
       'Cold-chain compliant packaging for clinical reagents and diagnostic analyzers',
     ],
   },
   {
+    flag: 'SS',
     country: 'South Sudan',
     badge: 'Cross-Border Supply from Uganda HQ',
-    corridors: 'Supplied from Kampala into Juba, Wau, Malakal & regional health facilities via Nimule',
+    corridors: 'Dispatched from Uganda to Juba, Wau, Malakal & regional health facilities via Nimule',
     highlights: [
       'Dedicated procurement for referral hospitals, UN agencies, and international NGOs',
       'Solar-ready and voltage-protected clinical equipment configurations',
@@ -29,15 +32,14 @@ export default function RegionsPage() {
   const { dict } = useLanguage();
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-tint/35 via-white to-white">
-      <section className="bg-navy text-white py-14 border-b border-aqua/20">
+    <div className="min-h-screen bg-surface">
+      <section className="bg-navy text-white py-14 border-b border-coral/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
-          <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-aqua">
-            <Globe2 className="w-4 h-4" />
+          <p className="text-xs font-extrabold uppercase tracking-widest text-coral">
             {dict.regions.eyebrow}
-          </div>
+          </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold max-w-3xl">{dict.regions.title}</h1>
-          <p className="text-sm sm:text-base text-white/75 max-w-2xl">{dict.regions.subtitle}</p>
+          <p className="text-sm sm:text-base text-slate-300 max-w-2xl">{dict.regions.subtitle}</p>
         </div>
       </section>
 
@@ -45,23 +47,25 @@ export default function RegionsPage() {
         {/* Main & Only Branch: Uganda */}
         <div className="rounded-3xl bg-navy text-white p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center shadow-glass-lg">
           <div className="lg:col-span-5 space-y-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-aqua/20 text-aqua text-xs font-bold border border-aqua/40">
-              <Building2 className="w-3.5 h-3.5" />
-              {dict.regions.ugandaRole}
-            </span>
+            <div className="flex items-center gap-3">
+              <CountryFlag code="UG" className="w-10 h-7 rounded shadow-sm border border-white/20" />
+              <span className="px-3 py-1 rounded-full bg-crimson text-white text-xs font-bold">
+                {dict.regions.ugandaRole}
+              </span>
+            </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold">Uganda</h2>
-            <p className="text-sm text-white/80">
-              KIZLAB operates exclusively from our headquarters in Uganda—serving as our central office, biomedical workshop, spare-parts depot, and regional export hub.
+            <p className="text-sm text-slate-300">
+              Founded in 2026, KIZLAB operates exclusively from our headquarters in Uganda—serving as our sole main branch, biomedical workshop, spare-parts depot, and regional export hub.
             </p>
           </div>
-          <div className="lg:col-span-7 space-y-2.5 text-sm text-tint/95">
+          <div className="lg:col-span-7 space-y-2.5 text-sm text-slate-200">
             {[
               'Main & only KIZLAB physical branch and biomedical engineering workshop in Uganda',
               'Nationwide hospital, clinic, university & diagnostic lab delivery across Uganda',
               'Central customs documentation, inspection & dispatch for all cross-border orders',
             ].map((pt) => (
               <div key={pt} className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-aqua shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-coral shrink-0 mt-0.5" />
                 <span>{pt}</span>
               </div>
             ))}
@@ -75,17 +79,19 @@ export default function RegionsPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {DESTINATIONS.map((r) => (
-              <div key={r.country} className="rounded-3xl glass-card p-6 sm:p-8 space-y-4">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tint text-medical text-xs font-bold border border-aqua/40">
-                  <Truck className="w-3.5 h-3.5" />
-                  {r.badge}
-                </span>
+              <div key={r.country} className="rounded-3xl bg-white border border-navy/10 shadow-glass p-6 sm:p-8 space-y-4">
+                <div className="flex items-center gap-3">
+                  <CountryFlag code={r.flag} className="w-9 h-6 rounded shadow-sm border border-navy/10" />
+                  <span className="px-3 py-1 rounded-full bg-rose-tint text-crimson text-xs font-bold border border-coral/40">
+                    {r.badge}
+                  </span>
+                </div>
                 <h3 className="text-xl sm:text-2xl font-extrabold text-navy">{r.country}</h3>
-                <p className="text-xs font-semibold text-medical">{r.corridors}</p>
+                <p className="text-xs font-semibold text-slate-500">{r.corridors}</p>
                 <div className="space-y-2.5 pt-1">
                   {r.highlights.map((h) => (
-                    <div key={h} className="flex items-start gap-2.5 text-sm text-navy/80">
-                      <CheckCircle2 className="w-4 h-4 text-medical shrink-0 mt-0.5" />
+                    <div key={h} className="flex items-start gap-2.5 text-sm text-slate-700">
+                      <CheckCircle2 className="w-4 h-4 text-crimson shrink-0 mt-0.5" />
                       <span>{h}</span>
                     </div>
                   ))}
@@ -98,9 +104,9 @@ export default function RegionsPage() {
         <div className="pt-4 text-center">
           <Link
             to="/catalogue"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-navy hover:bg-medical text-white text-sm font-bold transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white text-sm font-bold transition-colors"
           >
-            {dict.hero.ctaPrimary}
+            Explore 2,000+ Products
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

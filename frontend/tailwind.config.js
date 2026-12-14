@@ -4,17 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: '#0B2545',
-        medical: '#176B87',
-        aqua: '#64CCC5',
-        tint: '#DAFFFB',
+        navy: '#0F172A',       // Deep Slate Navy (Primary)
+        crimson: '#BE123C',    // Clinical Crimson (Secondary)
+        'crimson-dark': '#9F1239',
+        coral: '#FDA4AF',      // Soft Coral / Rose Accent
+        'rose-tint': '#FFF1F2',
+        surface: '#F8FAFC',    // Cool Slate Background Surface
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        glass: '0 8px 32px rgba(11, 37, 69, 0.08)',
-        'glass-lg': '0 16px 48px rgba(11, 37, 69, 0.14)',
+        glass: '0 8px 30px rgba(15, 23, 42, 0.06)',
+        'glass-lg': '0 18px 48px rgba(15, 23, 42, 0.12)',
       },
     },
   },

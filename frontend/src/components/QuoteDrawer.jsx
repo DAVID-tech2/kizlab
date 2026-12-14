@@ -36,9 +36,7 @@ export default function QuoteDrawer() {
         email: (form.email.trim() || user?.email || '').trim(),
         phone: form.phone.trim(),
         region: form.region,
-        message:
-          form.message.trim() ||
-          `Quotation request for ${items.length} equipment item(s).`,
+        message: form.message.trim() || `Quotation request for ${items.length} equipment item(s).`,
         items: items.map((i) => ({
           docId: i.docId,
           name: i.name,
@@ -59,12 +57,12 @@ export default function QuoteDrawer() {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-navy/50 backdrop-blur-sm">
-      <div className="w-full max-w-lg h-full bg-white shadow-glass-lg flex flex-col border-l border-aqua/40">
+    <div className="fixed inset-0 z-50 flex justify-end bg-navy/60 backdrop-blur-sm">
+      <div className="w-full max-w-lg h-full bg-white shadow-glass-lg flex flex-col border-l border-navy/15">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-medical/15 flex items-center justify-between bg-tint/40">
+        <div className="px-6 py-5 border-b border-navy/10 flex items-center justify-between bg-surface">
           <div className="flex items-center gap-2.5">
-            <ClipboardList className="w-5 h-5 text-medical" />
+            <ClipboardList className="w-5 h-5 text-crimson" />
             <h2 className="text-lg font-extrabold text-navy">{dict.nav.quoteCart}</h2>
           </div>
           <button
@@ -73,7 +71,7 @@ export default function QuoteDrawer() {
               setDrawerOpen(false);
               setSubmitted(false);
             }}
-            className="w-9 h-9 rounded-full bg-white hover:bg-tint flex items-center justify-center text-navy border border-medical/15"
+            className="w-9 h-9 rounded-full bg-white hover:bg-rose-tint hover:text-crimson flex items-center justify-center text-navy border border-navy/10"
           >
             <X className="w-4 h-4" />
           </button>
@@ -82,16 +80,15 @@ export default function QuoteDrawer() {
         {/* Content */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {submitted ? (
-            <div className="rounded-2xl glass-tint p-6 text-center space-y-3">
-              <CheckCircle2 className="w-12 h-12 text-medical mx-auto" />
+            <div className="rounded-2xl bg-rose-tint border border-coral/50 p-6 text-center space-y-3">
+              <CheckCircle2 className="w-12 h-12 text-crimson mx-auto" />
               <h3 className="text-lg font-extrabold text-navy">{dict.contact.successTitle}</h3>
-              <p className="text-sm text-navy/75">{dict.contact.successDesc}</p>
+              <p className="text-sm text-slate-700">{dict.contact.successDesc}</p>
             </div>
           ) : (
             <>
-              {/* Selected Items */}
               {items.length === 0 ? (
-                <p className="text-sm text-navy/65 bg-tint/35 rounded-2xl p-4 border border-aqua/30">
+                <p className="text-sm text-slate-600 bg-surface rounded-2xl p-4 border border-navy/10">
                   Your quotation list is empty. Browse the catalogue to add equipment, or submit a general inquiry below.
                 </p>
               ) : (
@@ -99,23 +96,23 @@ export default function QuoteDrawer() {
                   {items.map((item) => (
                     <div
                       key={item.docId}
-                      className="flex items-center gap-3 p-3 rounded-2xl border border-medical/15 bg-white"
+                      className="flex items-center gap-3 p-3 rounded-2xl border border-navy/10 bg-white"
                     >
                       <img
                         src={item.imageUrl || '/kizlab-logo.jpg'}
                         alt={item.name}
-                        className="w-14 h-14 rounded-xl object-contain bg-tint/20 p-1 shrink-0"
+                        className="w-14 h-14 rounded-xl object-contain bg-surface p-1 shrink-0"
                       />
                       <div className="flex-1 min-w-0">
                         <p className="text-xs font-bold text-navy truncate">{item.name}</p>
                         {item.model && (
-                          <p className="text-[11px] text-medical truncate">{item.model}</p>
+                          <p className="text-[11px] text-crimson truncate">{item.model}</p>
                         )}
                         <div className="mt-1.5 flex items-center gap-2">
                           <button
                             type="button"
                             onClick={() => updateQty(item.docId, item.qty - 1)}
-                            className="w-6 h-6 rounded-lg border border-medical/20 flex items-center justify-center text-navy hover:bg-tint"
+                            className="w-6 h-6 rounded-lg border border-navy/15 flex items-center justify-center text-navy hover:bg-surface"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
@@ -125,7 +122,7 @@ export default function QuoteDrawer() {
                           <button
                             type="button"
                             onClick={() => updateQty(item.docId, item.qty + 1)}
-                            className="w-6 h-6 rounded-lg border border-medical/20 flex items-center justify-center text-navy hover:bg-tint"
+                            className="w-6 h-6 rounded-lg border border-navy/15 flex items-center justify-center text-navy hover:bg-surface"
                           >
                             <Plus className="w-3 h-3" />
                           </button>
@@ -134,7 +131,7 @@ export default function QuoteDrawer() {
                       <button
                         type="button"
                         onClick={() => removeFromQuote(item.docId)}
-                        className="p-2 text-rose-500 hover:bg-rose-50 rounded-lg"
+                        className="p-2 text-crimson hover:bg-rose-tint rounded-lg"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -143,11 +140,10 @@ export default function QuoteDrawer() {
                 </div>
               )}
 
-              {/* Quotation Form */}
               <form onSubmit={handleSubmit} className="space-y-3.5">
                 <h3 className="text-sm font-extrabold text-navy">{dict.contact.formTitle}</h3>
                 {error && (
-                  <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700">
+                  <div className="p-3 rounded-xl bg-rose-tint border border-coral text-xs text-crimson">
                     {error}
                   </div>
                 )}
@@ -158,14 +154,14 @@ export default function QuoteDrawer() {
                   placeholder={dict.contact.name}
                   value={form.name || user?.displayName || ''}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-medical/25 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-aqua"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-navy/15 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-crimson/40"
                 />
                 <input
                   type="text"
                   placeholder={dict.contact.organization}
                   value={form.organization}
                   onChange={(e) => setForm({ ...form, organization: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-medical/25 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-aqua"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-navy/15 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-crimson/40"
                 />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input
@@ -174,7 +170,7 @@ export default function QuoteDrawer() {
                     placeholder={dict.contact.email}
                     value={form.email || user?.email || ''}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-medical/25 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-aqua"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-navy/15 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-crimson/40"
                   />
                   <input
                     type="tel"
@@ -182,13 +178,13 @@ export default function QuoteDrawer() {
                     placeholder={dict.contact.phone}
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-medical/25 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-aqua"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-navy/15 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-crimson/40"
                   />
                 </div>
                 <select
                   value={form.region}
                   onChange={(e) => setForm({ ...form, region: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-medical/25 text-sm text-navy bg-white focus:outline-none focus:ring-2 focus:ring-aqua"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-navy/15 text-sm text-navy bg-white focus:outline-none focus:ring-2 focus:ring-crimson/40"
                 >
                   <option value="Uganda">Uganda</option>
                   <option value="Democratic Republic of the Congo (DRC)">
@@ -202,12 +198,12 @@ export default function QuoteDrawer() {
                   placeholder={dict.contact.message}
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-medical/25 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-aqua"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-navy/15 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-crimson/40"
                 />
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-3 rounded-xl bg-navy hover:bg-medical text-white text-sm font-bold transition-colors disabled:opacity-60"
+                  className="w-full py-3 rounded-xl bg-crimson hover:bg-crimson-dark text-white text-sm font-bold transition-colors disabled:opacity-60"
                 >
                   {submitting ? dict.contact.submitting : dict.contact.submit}
                 </button>

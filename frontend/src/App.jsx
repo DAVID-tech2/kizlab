@@ -12,6 +12,8 @@ import HomePage from './pages/HomePage';
 import CataloguePage from './pages/CataloguePage';
 import ServicesPage from './pages/ServicesPage';
 import RegionsPage from './pages/RegionsPage';
+import BlogPage from './pages/BlogPage';
+import BlogPostPage from './pages/BlogPostPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import AccountPage from './pages/AccountPage';
@@ -40,6 +42,8 @@ export default function App() {
                   <Route path="/catalogue" element={<CataloguePage />} />
                   <Route path="/services" element={<ServicesPage />} />
                   <Route path="/regions" element={<RegionsPage />} />
+                  <Route path="/blog" element={<BlogPage />} />
+                  <Route path="/blog/:slug" element={<BlogPostPage />} />
                   <Route path="/about" element={<AboutPage />} />
                   <Route path="/contact" element={<ContactPage />} />
                   <Route path="/account" element={<AccountPage />} />
