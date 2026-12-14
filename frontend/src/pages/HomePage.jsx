@@ -251,55 +251,22 @@ export default function HomePage() {
     <div className="min-h-screen bg-surface overflow-x-hidden">
       {/* 1. 5-IMAGE AUTO-SLIDING EDITORIAL HERO (3-SECOND INTERVAL) */}
       <section className="relative bg-navy text-white overflow-hidden">
-        {/* Desktop Full-Bleed Background Crossfade */}
-        <div className="hidden lg:block absolute inset-0">
+        {/* Background Crossfading Clinical Photographs */}
+        <div className="absolute inset-0">
           {HERO_SLIDES.map((slide, idx) => (
             <img
               key={slide.image}
               src={slide.image}
               alt={slide.caption}
-              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
+              className={`absolute inset-0 w-full h-full object-cover object-top sm:object-center transition-opacity duration-1000 ${
                 idx === heroIndex ? 'opacity-100' : 'opacity-0'
               }`}
             />
           ))}
-          <div className="absolute inset-0 bg-gradient-to-r from-navy/92 via-navy/75 to-navy/35" />
+          <div className="absolute inset-0 bg-gradient-to-b from-navy/75 via-navy/65 to-navy/85 sm:bg-gradient-to-r sm:from-navy/90 sm:via-navy/72 sm:to-navy/35" />
         </div>
 
-        {/* Mobile Full-Frame 16:9 Clinical Photo Slider (Never Cut Off!) */}
-        <div className="lg:hidden relative w-full aspect-[16/9] bg-navy overflow-hidden">
-          {HERO_SLIDES.map((slide, idx) => (
-            <img
-              key={slide.image}
-              src={slide.image}
-              alt={slide.caption}
-              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ${
-                idx === heroIndex ? 'opacity-100' : 'opacity-0'
-              }`}
-            />
-          ))}
-          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-navy to-transparent" />
-          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-            <span className="px-2.5 py-1 rounded-lg bg-navy/85 backdrop-blur-sm text-white text-[11px] font-semibold truncate">
-              {HERO_SLIDES[heroIndex].caption}
-            </span>
-            <div className="flex items-center gap-1 shrink-0">
-              {HERO_SLIDES.map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  aria-label={`Slide ${idx + 1}`}
-                  onClick={() => setHeroIndex(idx)}
-                  className={`h-1.5 rounded-full transition-all ${
-                    idx === heroIndex ? 'w-5 bg-crimson' : 'w-1.5 bg-white/60'
-                  }`}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-16 sm:py-12 lg:py-28">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24 lg:py-28">
           <div className="max-w-2xl space-y-6">
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.1] text-white">
               {dict.hero.title}
