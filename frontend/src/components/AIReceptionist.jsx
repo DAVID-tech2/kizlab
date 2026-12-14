@@ -34,8 +34,25 @@ export default function AIReceptionist() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [waking, setWaking] = useState(false);
   const [messages, setMessages] = useState([{ role: 'assistant', content: dict.ai.welcome }]);
   const endRef = useRef(null);
+
+  // Silently wake up Render backend on page load & keep warm while browsing
+  useEffect(() => {
+    const ping = () => {
+      fetch(`${API_BASE_URL}/api/health`, { method: 'GET' }).catch(() => {});
+    };
+    ping();
+    const interval = setInterval(ping, 10 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    if (open) {
+      fetch(`${API_BASE_URL}/api/health`, { method: 'GET' }).catch(() => {});
+    }
+  }, [open]);
 
   useEffect(() => {
     setMessages((prev) => {
@@ -58,30 +75,42 @@ export default function AIReceptionist() {
     setMessages(nextMessages);
     setInput('');
     setLoading(true);
+    setWaking(false);
+
+    const wakeTimer = setTimeout(() => setWaking(true), 4500);
 
     try {
       let res = null;
       let data = null;
       let lastErr = null;
 
-      for (let attempt = 1; attempt <= 2; attempt++) {
+      // Up to 3 attempts with progressive backoff to survive Render free-tier cold starts smoothly
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 45000);
         try {
           res = await fetch(`${API_BASE_URL}/api/chat`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
             body: JSON.stringify({
               message: trimmed,
               history: messages.slice(-6).map((m) => ({ role: m.role, content: m.content })),
               language,
             }),
           });
+          clearTimeout(timeout);
           data = await res.json();
           if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
           lastErr = null;
           break;
         } catch (err) {
+          clearTimeout(timeout);
           lastErr = err;
-          if (attempt === 1) await new Promise((r) => setTimeout(r, 1500));
+          if (attempt < 3) {
+            setWaking(true);
+            await new Promise((r) => setTimeout(r, attempt * 3000));
+          }
         }
       }
 
@@ -101,10 +130,12 @@ export default function AIReceptionist() {
         ...prev,
         {
           role: 'assistant',
-          content: `Our AI Receptionist could not reach the server right now. Please reach KIZLAB directly at ${CONTACT_INFO.phoneDisplay}, WhatsApp ${CONTACT_INFO.whatsappDisplay}, or ${CONTACT_INFO.email}.`,
+          content: `The assistant is taking longer than usual to wake up—please tap send again in a few seconds, or reach KIZLAB directly at ${CONTACT_INFO.phoneDisplay}, WhatsApp ${CONTACT_INFO.whatsappDisplay}, or ${CONTACT_INFO.email}.`,
         },
       ]);
     } finally {
+      clearTimeout(wakeTimer);
+      setWaking(false);
       setLoading(false);
     }
   }
@@ -207,7 +238,7 @@ export default function AIReceptionist() {
             {loading && (
               <div className="flex items-center gap-2 text-xs text-crimson px-2 font-semibold">
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                <span>KIZLAB AI...</span>
+                <span>{waking ? 'Waking up KIZLAB AI server (first request takes ~15s)...' : 'KIZLAB AI is typing...'}</span>
               </div>
             )}
             <div ref={endRef} />

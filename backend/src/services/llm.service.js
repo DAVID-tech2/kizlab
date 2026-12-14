@@ -111,23 +111,39 @@ async function callGroq(systemPrompt, messages, timeoutMs = 15000) {
   }
 }
 
+let geminiCooldownUntil = 0;
+
 /**
  * Generates an AI Receptionist reply using Gemini as primary provider,
  * automatically falling back to Groq on error, timeout, or rate limits.
+ * Uses a 30-minute circuit breaker when Gemini returns 403/429 so replies stay fast.
  */
 export async function generateAssistantReply({ messages, language = 'en', ragContext }) {
   const systemPrompt = buildSystemPrompt(language, ragContext);
+
+  if (Date.now() < geminiCooldownUntil) {
+    try {
+      const fastGroq = await callGroq(systemPrompt, messages);
+      return { ...fastGroq, fallbackReason: 'gemini_cooldown' };
+    } catch (groqErr) {
+      console.error('[LLM] Groq failed during Gemini cooldown:', groqErr.message);
+      throw new Error('AI services are temporarily unavailable. Please contact KIZLAB directly at +256 772 250 012 or info@kizlabug.com.');
+    }
+  }
 
   try {
     return await callGemini(systemPrompt, messages);
   } catch (geminiErr) {
     console.warn('[LLM] Gemini failed, falling back to Groq:', geminiErr.message);
+    if (String(geminiErr.message).includes('HTTP 403') || String(geminiErr.message).includes('HTTP 429')) {
+      geminiCooldownUntil = Date.now() + 30 * 60 * 1000;
+    }
     try {
       const fallback = await callGroq(systemPrompt, messages);
       return { ...fallback, fallbackReason: 'gemini_unavailable' };
     } catch (groqErr) {
       console.error('[LLM] Both Gemini and Groq failed:', groqErr.message);
-      throw new Error('AI services are temporarily unavailable. Please contact KIZLAB directly at 0772250012 or info@kizlabug.com.');
+      throw new Error('AI services are temporarily unavailable. Please contact KIZLAB directly at +256 772 250 012 or info@kizlabug.com.');
     }
   }
 }
