@@ -1,0 +1,463 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — KIZLAB Platform
+// ===============================================================
+//
+// Collection: admins
+// Document ID: {uid} (Firebase Auth UID)
+// Fields:
+//   - email: string (required) - allowlisted admin email
+//   - role: string (required, 'admin') - admin role marker
+//   - createdAt: timestamp (required) - provisioning timestamp
+// Access: Self-read only (request.auth.uid == uid). All client writes denied
+//         (provisioned exclusively via Firebase Admin SDK / server scripts).
+//
+// Collection: products
+// Document ID: {productId}
+// Fields:
+//   - name: string (required, 1-200 chars)
+//   - category: string (required, 1-100 chars)
+//   - discipline: string (required, 1-100 chars)
+//   - isActive: bool (required)
+//   - slug: string (optional, 1-200 chars)
+//   - sku: string (optional, 1-100 chars)
+//   - categoryId: string (optional, 1-100 chars)
+//   - summary / shortDescription: string (optional, 0-1000 chars)
+//   - description: string (optional, 0-10000 chars)
+//   - manufacturer: string (optional, 0-150 chars)
+//   - model: string (optional, 0-150 chars)
+//   - imageUrl: string (optional, 0-2000 chars, valid URL or root-relative path)
+//   - images: list (optional, max 20 items)
+//   - specs / specifications: map or list (optional, list max 100 items)
+//   - features: list (optional, max 50 items)
+//   - applications: list (optional, max 50 items)
+//   - certifications: list (optional, max 30 items)
+//   - regions: list (optional, max 20 items)
+//   - tags: list (optional, max 30 items)
+//   - warranty: string (optional, 0-300 chars)
+//   - availability: string (optional, 0-100 chars)
+//   - datasheetUrl: string (optional, 0-2000 chars)
+//   - priceRange: string (optional, 0-100 chars)
+//   - isFeatured: bool (optional)
+//   - sortOrder: number (optional, 0-100000)
+//   - createdAt: timestamp (optional, immutable once set)
+//   - updatedAt: timestamp (optional)
+// Access: Public read. Admin-only create/update/delete.
+//
+// Collection: categories
+// Document ID: {categoryId}
+// Fields:
+//   - name: string (required, 1-120 chars)
+//   - slug: string (optional, 1-120 chars)
+//   - discipline: string (optional, 1-100 chars)
+//   - description: string (optional, 0-2000 chars)
+//   - icon: string (optional, 0-100 chars)
+//   - imageUrl: string (optional, 0-2000 chars)
+//   - sortOrder: number (optional, 0-100000)
+//   - isActive: bool (optional)
+//   - productCount: int (optional, >= 0)
+//   - createdAt: timestamp (optional, immutable once set)
+//   - updatedAt: timestamp (optional)
+// Access: Public read. Admin-only create/update/delete.
+//
+// Collection: knowledge_base
+// Document ID: {docId}
+// Fields:
+//   - title: string (required, 1-200 chars)
+//   - topic: string (required, 1-100 chars)
+//   - content: string (required, 1-50000 chars)
+//   - regions: list (optional, max 20 items)
+//   - tags: list (optional, max 30 items)
+//   - summary: string (optional, 0-1000 chars)
+//   - source: string (optional, 0-500 chars)
+//   - isActive: bool (optional)
+//   - createdAt: timestamp (optional, immutable once set)
+//   - updatedAt: timestamp (optional)
+// Access: Admin-only read/write from clients. Backend reads via Admin SDK.
+//
+// Collection: inquiries
+// Document ID: {inquiryId}
+// Fields:
+//   - name: string (required, 1-150 chars)
+//   - email: string (required, 3-200 chars, valid email)
+//   - message: string (required, 1-5000 chars)
+//   - status: string (required; must be 'new' on create; enum on admin update)
+//   - userId: string or null (must equal request.auth.uid if signed in, null/absent if anonymous; immutable)
+//   - items: list (optional, max 50 items)
+//   - region: string (optional, 0-100 chars)
+//   - phone: string (optional, 0-40 chars)
+//   - organization: string (optional, 0-200 chars)
+//   - subject: string (optional, 0-200 chars)
+//   - inquiryType: string (optional, 0-50 chars)
+//   - adminNotes: string (forbidden on create; optional on admin update, 0-5000 chars)
+//   - createdAt: timestamp (optional, immutable once set)
+//   - updatedAt: timestamp (optional)
+// Access: Public create (strictly validated). Read by admin or owning user.
+//         Admin-only update/delete.
+//
+// Collection: users
+// Document ID: {uid}
+// Fields:
+//   - displayName: string (optional, 0-120 chars)
+//   - email: string (optional, 3-200 chars, valid email)
+//   - phone: string (optional, 0-40 chars)
+//   - organization: string (optional, 0-200 chars)
+//   - region: string (optional, 0-100 chars)
+//   - country: string (optional, 0-100 chars)
+//   - jobTitle: string (optional, 0-120 chars)
+//   - photoURL: string (optional, 0-2000 chars)
+//   - createdAt: timestamp (optional, immutable once set)
+//   - updatedAt: timestamp (optional)
+//   (Privilege fields such as role, isAdmin, roles, admin are strictly forbidden.)
+// Access: Owner read/write; admin read/delete.
+//
+// Subcollection: users/{uid}/wishlist
+// Document ID: {productId}
+// Fields:
+//   - productId: string (optional, must match path {productId} if present)
+//   - name: string (optional, 0-200 chars)
+//   - category: string (optional, 0-100 chars)
+//   - discipline: string (optional, 0-100 chars)
+//   - imageUrl: string (optional, 0-2000 chars)
+//   - notes: string (optional, 0-1000 chars)
+//   - quantity: int (optional, 1-10000)
+//   - addedAt: timestamp (optional, immutable once set)
+//   - updatedAt: timestamp (optional)
+// Access: Strictly owner-only read/write.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Trusted admin authority: custom claim OR server-provisioned admins/{uid} doc
+    function isAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.get('admin', false) == true ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function validStringLength(data, field, minLen, maxLen) {
+      return data[field] is string &&
+             data[field].size() >= minLen &&
+             data[field].size() <= maxLen;
+    }
+
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) ||
+             (data[field] is string &&
+              data[field].size() >= minLen &&
+              data[field].size() <= maxLen);
+    }
+
+    function isValidOptionalNullableString(data, field, minLen, maxLen) {
+      return !(field in data) ||
+             data[field] == null ||
+             (data[field] is string &&
+              data[field].size() >= minLen &&
+              data[field].size() <= maxLen);
+    }
+
+    function isValidOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isValidOptionalTimestamp(data, field) {
+      return !(field in data) || data[field] is timestamp;
+    }
+
+    function isValidOptionalList(data, field, maxSize) {
+      return !(field in data) ||
+             (data[field] is list && data[field].size() <= maxSize);
+    }
+
+    function isValidOptionalNumberRange(data, field, minVal, maxVal) {
+      return !(field in data) ||
+             (data[field] is number &&
+              data[field] >= minVal &&
+              data[field] <= maxVal);
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+             email.size() >= 3 &&
+             email.size() <= 200 &&
+             email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
+    }
+
+    function isValidOptionalMediaUrl(data, field) {
+      return !(field in data) ||
+             data[field] == '' ||
+             (data[field] is string &&
+              data[field].size() <= 2000 &&
+              (data[field].matches('^https://.*') ||
+               data[field].matches('^http://.*') ||
+               data[field].matches('^/.*')));
+    }
+
+    function isImmutableFieldUnchanged(field) {
+      return !(field in resource.data) ||
+             (field in request.resource.data &&
+              request.resource.data[field] == resource.data[field]);
+    }
+
+    // ===============================================================
+    // Domain Validators (Called in BOTH create and update rules)
+    // ===============================================================
+
+    function isValidProduct(data) {
+      return hasOnlyAllowedFields([
+               'name', 'slug', 'sku', 'category', 'categoryId', 'discipline',
+               'summary', 'shortDescription', 'description', 'manufacturer',
+               'model', 'imageUrl', 'images', 'specs', 'specifications',
+               'features', 'applications', 'certifications', 'regions', 'tags',
+               'warranty', 'availability', 'datasheetUrl', 'priceRange',
+               'isActive', 'isFeatured', 'sortOrder', 'createdAt', 'updatedAt'
+             ]) &&
+             hasRequiredFields(['name', 'category', 'discipline', 'isActive']) &&
+             validStringLength(data, 'name', 1, 200) &&
+             validStringLength(data, 'category', 1, 100) &&
+             validStringLength(data, 'discipline', 1, 100) &&
+             data.isActive is bool &&
+             isValidOptionalString(data, 'slug', 1, 200) &&
+             isValidOptionalString(data, 'sku', 0, 100) &&
+             isValidOptionalString(data, 'categoryId', 1, 100) &&
+             isValidOptionalString(data, 'summary', 0, 1000) &&
+             isValidOptionalString(data, 'shortDescription', 0, 1000) &&
+             isValidOptionalString(data, 'description', 0, 10000) &&
+             isValidOptionalString(data, 'manufacturer', 0, 150) &&
+             isValidOptionalString(data, 'model', 0, 150) &&
+             isValidOptionalMediaUrl(data, 'imageUrl') &&
+             isValidOptionalList(data, 'images', 20) &&
+             (!('specs' in data) || data.specs is map || (data.specs is list && data.specs.size() <= 100)) &&
+             (!('specifications' in data) || data.specifications is map || (data.specifications is list && data.specifications.size() <= 100)) &&
+             isValidOptionalList(data, 'features', 50) &&
+             isValidOptionalList(data, 'applications', 50) &&
+             isValidOptionalList(data, 'certifications', 30) &&
+             isValidOptionalList(data, 'regions', 20) &&
+             isValidOptionalList(data, 'tags', 30) &&
+             isValidOptionalString(data, 'warranty', 0, 300) &&
+             isValidOptionalString(data, 'availability', 0, 100) &&
+             isValidOptionalMediaUrl(data, 'datasheetUrl') &&
+             isValidOptionalString(data, 'priceRange', 0, 100) &&
+             isValidOptionalBool(data, 'isFeatured') &&
+             isValidOptionalNumberRange(data, 'sortOrder', 0, 100000) &&
+             isValidOptionalTimestamp(data, 'createdAt') &&
+             isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidCategory(data) {
+      return hasOnlyAllowedFields([
+               'name', 'slug', 'discipline', 'description', 'icon', 'imageUrl',
+               'sortOrder', 'isActive', 'productCount', 'createdAt', 'updatedAt'
+             ]) &&
+             hasRequiredFields(['name']) &&
+             validStringLength(data, 'name', 1, 120) &&
+             isValidOptionalString(data, 'slug', 1, 120) &&
+             isValidOptionalString(data, 'discipline', 1, 100) &&
+             isValidOptionalString(data, 'description', 0, 2000) &&
+             isValidOptionalString(data, 'icon', 0, 100) &&
+             isValidOptionalMediaUrl(data, 'imageUrl') &&
+             isValidOptionalNumberRange(data, 'sortOrder', 0, 100000) &&
+             isValidOptionalBool(data, 'isActive') &&
+             (!('productCount' in data) || (data.productCount is int && data.productCount >= 0)) &&
+             isValidOptionalTimestamp(data, 'createdAt') &&
+             isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidKnowledgeEntry(data) {
+      return hasOnlyAllowedFields([
+               'title', 'topic', 'content', 'regions', 'tags',
+               'summary', 'source', 'isActive', 'createdAt', 'updatedAt'
+             ]) &&
+             hasRequiredFields(['title', 'topic', 'content']) &&
+             validStringLength(data, 'title', 1, 200) &&
+             validStringLength(data, 'topic', 1, 100) &&
+             validStringLength(data, 'content', 1, 50000) &&
+             isValidOptionalList(data, 'regions', 20) &&
+             isValidOptionalList(data, 'tags', 30) &&
+             isValidOptionalString(data, 'summary', 0, 1000) &&
+             isValidOptionalString(data, 'source', 0, 500) &&
+             isValidOptionalBool(data, 'isActive') &&
+             isValidOptionalTimestamp(data, 'createdAt') &&
+             isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidInquiryCore(data) {
+      return hasRequiredFields(['name', 'email', 'message', 'status']) &&
+             validStringLength(data, 'name', 1, 150) &&
+             isValidEmail(data.email) &&
+             validStringLength(data, 'message', 1, 5000) &&
+             isValidOptionalList(data, 'items', 50) &&
+             isValidOptionalString(data, 'region', 0, 100) &&
+             isValidOptionalString(data, 'phone', 0, 40) &&
+             isValidOptionalString(data, 'organization', 0, 200) &&
+             isValidOptionalString(data, 'subject', 0, 200) &&
+             isValidOptionalString(data, 'inquiryType', 0, 50) &&
+             isValidOptionalTimestamp(data, 'createdAt') &&
+             isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidInquiryCreate(data) {
+      return hasOnlyAllowedFields([
+               'name', 'email', 'phone', 'organization', 'region', 'subject',
+               'inquiryType', 'message', 'items', 'status', 'userId',
+               'createdAt', 'updatedAt'
+             ]) &&
+             !('adminNotes' in data) &&
+             isValidInquiryCore(data) &&
+             data.status == 'new' &&
+             (
+               (isAuthenticated() && ('userId' in data) && data.userId == request.auth.uid) ||
+               (!isAuthenticated() && (!('userId' in data) || data.userId == null))
+             );
+    }
+
+    function isValidInquiryUpdate(data) {
+      return hasOnlyAllowedFields([
+               'name', 'email', 'phone', 'organization', 'region', 'subject',
+               'inquiryType', 'message', 'items', 'status', 'userId',
+               'adminNotes', 'createdAt', 'updatedAt'
+             ]) &&
+             isValidInquiryCore(data) &&
+             data.status in ['new', 'reviewing', 'quoted', 'in-progress', 'resolved', 'closed', 'archived'] &&
+             isValidOptionalNullableString(data, 'userId', 1, 128) &&
+             isValidOptionalString(data, 'adminNotes', 0, 5000);
+    }
+
+    function isValidUserProfile(data) {
+      return hasOnlyAllowedFields([
+               'displayName', 'email', 'phone', 'organization', 'region',
+               'country', 'jobTitle', 'photoURL', 'createdAt', 'updatedAt'
+             ]) &&
+             !('role' in data) &&
+             !('roles' in data) &&
+             !('isAdmin' in data) &&
+             !('admin' in data) &&
+             isValidOptionalString(data, 'displayName', 0, 120) &&
+             (!('email' in data) || isValidEmail(data.email)) &&
+             isValidOptionalString(data, 'phone', 0, 40) &&
+             isValidOptionalString(data, 'organization', 0, 200) &&
+             isValidOptionalString(data, 'region', 0, 100) &&
+             isValidOptionalString(data, 'country', 0, 100) &&
+             isValidOptionalString(data, 'jobTitle', 0, 120) &&
+             isValidOptionalMediaUrl(data, 'photoURL') &&
+             isValidOptionalTimestamp(data, 'createdAt') &&
+             isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidWishlistItem(data, productId) {
+      return hasOnlyAllowedFields([
+               'productId', 'name', 'category', 'discipline', 'imageUrl',
+               'notes', 'quantity', 'addedAt', 'updatedAt'
+             ]) &&
+             (!('productId' in data) || (data.productId is string && data.productId == productId)) &&
+             isValidOptionalString(data, 'name', 0, 200) &&
+             isValidOptionalString(data, 'category', 0, 100) &&
+             isValidOptionalString(data, 'discipline', 0, 100) &&
+             isValidOptionalMediaUrl(data, 'imageUrl') &&
+             isValidOptionalString(data, 'notes', 0, 1000) &&
+             (!('quantity' in data) || (data.quantity is int && data.quantity >= 1 && data.quantity <= 10000)) &&
+             isValidOptionalTimestamp(data, 'addedAt') &&
+             isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // 1. Admin allowlist: self-read only, no client writes
+    match /admins/{uid} {
+      allow read: if isOwner(uid);
+      allow write: if false;
+    }
+
+    // 2. Public medical & laboratory equipment catalog
+    match /products/{productId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidProduct(request.resource.data);
+      allow update: if isAdmin() &&
+                       isValidProduct(request.resource.data) &&
+                       isImmutableFieldUnchanged('createdAt');
+      allow delete: if isAdmin();
+    }
+
+    // 3. Public product categories
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidCategory(request.resource.data);
+      allow update: if isAdmin() &&
+                       isValidCategory(request.resource.data) &&
+                       isImmutableFieldUnchanged('createdAt');
+      allow delete: if isAdmin();
+    }
+
+    // 4. RAG knowledge base (admin-only client access; backend uses Admin SDK)
+    match /knowledge_base/{docId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && isValidKnowledgeEntry(request.resource.data);
+      allow update: if isAdmin() &&
+                       isValidKnowledgeEntry(request.resource.data) &&
+                       isImmutableFieldUnchanged('createdAt');
+      allow delete: if isAdmin();
+    }
+
+    // 5. Quotation & contact inquiries
+    match /inquiries/{inquiryId} {
+      allow create: if isValidInquiryCreate(request.resource.data);
+      allow read: if isAdmin() ||
+                     (isAuthenticated() && resource.data.userId == request.auth.uid);
+      allow update: if isAdmin() &&
+                       isValidInquiryUpdate(request.resource.data) &&
+                       isImmutableFieldUnchanged('userId') &&
+                       isImmutableFieldUnchanged('createdAt');
+      allow delete: if isAdmin();
+    }
+
+    // 6. User profiles & wishlists (strict owner isolation, no privilege escalation)
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid) && isValidUserProfile(request.resource.data);
+      allow update: if isOwner(uid) &&
+                       isValidUserProfile(request.resource.data) &&
+                       isImmutableFieldUnchanged('createdAt');
+      allow delete: if isOwner(uid) || isAdmin();
+
+      match /wishlist/{productId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidWishlistItem(request.resource.data, productId);
+        allow update: if isOwner(uid) &&
+                         isValidWishlistItem(request.resource.data, productId) &&
+                         isImmutableFieldUnchanged('addedAt');
+        allow delete: if isOwner(uid);
+      }
+    }
+
+    // 7. Default deny all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,366 @@
+[
+  {
+    "slug": "ph-and-electrochemistry",
+    "name": "PH And Electrochemistry",
+    "discipline": "analytical-chemistry",
+    "disciplineLabel": "Analytical & Electrochemistry",
+    "productCount": 119
+  },
+  {
+    "slug": "physical-measurement",
+    "name": "Physical Measurement",
+    "discipline": "analytical-chemistry",
+    "disciplineLabel": "Analytical & Electrochemistry",
+    "productCount": 111
+  },
+  {
+    "slug": "autoclaves-sterilizers",
+    "name": "Autoclaves & Sterilizers",
+    "discipline": "sterilization-cold-chain",
+    "disciplineLabel": "Sterilization & Cold Chain",
+    "productCount": 97
+  },
+  {
+    "slug": "spectrophotometer-and-colorimeter",
+    "name": "Spectrophotometer and Colorimeter",
+    "discipline": "analytical-chemistry",
+    "disciplineLabel": "Analytical & Electrochemistry",
+    "productCount": 85
+  },
+  {
+    "slug": "centrifuges",
+    "name": "Centrifuges",
+    "discipline": "sample-prep-thermal",
+    "disciplineLabel": "Sample Prep & Thermal Systems",
+    "productCount": 66
+  },
+  {
+    "slug": "cold-storage-products",
+    "name": "Cold Storage Products",
+    "discipline": "sterilization-cold-chain",
+    "disciplineLabel": "Sterilization & Cold Chain",
+    "productCount": 59
+  },
+  {
+    "slug": "microscopes",
+    "name": "Microscopes",
+    "discipline": "diagnostics-pathology",
+    "disciplineLabel": "Clinical Diagnostics & Pathology",
+    "productCount": 50
+  },
+  {
+    "slug": "histology-and-cytology",
+    "name": "Histology and Cytology",
+    "discipline": "diagnostics-pathology",
+    "disciplineLabel": "Clinical Diagnostics & Pathology",
+    "productCount": 50
+  },
+  {
+    "slug": "incubators",
+    "name": "Incubators",
+    "discipline": "molecular-microbiology",
+    "disciplineLabel": "Molecular, PCR & Microbiology",
+    "productCount": 48
+  },
+  {
+    "slug": "laboratory-ventilation",
+    "name": "Laboratory Ventilation",
+    "discipline": "biosafety-clean-air",
+    "disciplineLabel": "Biosafety & Clean Air",
+    "productCount": 46
+  },
+  {
+    "slug": "mixer-and-shaker",
+    "name": "Mixer and Shaker",
+    "discipline": "sample-prep-thermal",
+    "disciplineLabel": "Sample Prep & Thermal Systems",
+    "productCount": 44
+  },
+  {
+    "slug": "pcr-analyzer-and-pretreatment",
+    "name": "PCR Analyzer and Pretreatment",
+    "discipline": "molecular-microbiology",
+    "disciplineLabel": "Molecular, PCR & Microbiology",
+    "productCount": 43
+  },
+  {
+    "slug": "hotplates-and-stirrers",
+    "name": "Hotplates and Stirrers",
+    "discipline": "sample-prep-thermal",
+    "disciplineLabel": "Sample Prep & Thermal Systems",
+    "productCount": 43
+  },
+  {
+    "slug": "laboratory-sample-preparation",
+    "name": "Laboratory Sample Preparation",
+    "discipline": "sample-prep-thermal",
+    "disciplineLabel": "Sample Prep & Thermal Systems",
+    "productCount": 40
+  },
+  {
+    "slug": "evaporators-and-chillers",
+    "name": "Evaporators and Chillers",
+    "discipline": "sample-prep-thermal",
+    "disciplineLabel": "Sample Prep & Thermal Systems",
+    "productCount": 39
+  },
+  {
+    "slug": "pumps",
+    "name": "Pumps",
+    "discipline": "lab-infrastructure",
+    "disciplineLabel": "Lab Infrastructure & Water Systems",
+    "productCount": 36
+  },
+  {
+    "slug": "agricultural-lab-solution",
+    "name": "Agricultural Lab Solution",
+    "discipline": "lab-infrastructure",
+    "disciplineLabel": "Lab Infrastructure & Water Systems",
+    "productCount": 36
+  },
+  {
+    "slug": "electrophoresis",
+    "name": "Electrophoresis",
+    "discipline": "molecular-microbiology",
+    "disciplineLabel": "Molecular, PCR & Microbiology",
+    "productCount": 35
+  },
+  {
+    "slug": "clinical-analyzers-and-reagents",
+    "name": "Clinical Analyzers and Reagents",
+    "discipline": "diagnostics-pathology",
+    "disciplineLabel": "Clinical Diagnostics & Pathology",
+    "productCount": 35
+  },
+  {
+    "slug": "washer-disinfector-and-cleaners",
+    "name": "Washer Disinfector and Cleaners",
+    "discipline": "sterilization-cold-chain",
+    "disciplineLabel": "Sterilization & Cold Chain",
+    "productCount": 27
+  },
+  {
+    "slug": "medical-device",
+    "name": "Medical Device",
+    "discipline": "surgical-clinical-care",
+    "disciplineLabel": "Surgical & Clinical Care",
+    "productCount": 27
+  },
+  {
+    "slug": "pipettes-and-dispensers",
+    "name": "Pipettes and Dispensers",
+    "discipline": "lab-infrastructure",
+    "disciplineLabel": "Lab Infrastructure & Water Systems",
+    "productCount": 27
+  },
+  {
+    "slug": "ovens-and-furnaces",
+    "name": "Ovens and Furnaces",
+    "discipline": "sample-prep-thermal",
+    "disciplineLabel": "Sample Prep & Thermal Systems",
+    "productCount": 25
+  },
+  {
+    "slug": "balances-and-scales",
+    "name": "Balances and Scales",
+    "discipline": "analytical-chemistry",
+    "disciplineLabel": "Analytical & Electrochemistry",
+    "productCount": 25
+  },
+  {
+    "slug": "pharmaceutical-equipment",
+    "name": "Pharmaceutical Equipment",
+    "discipline": "analytical-chemistry",
+    "disciplineLabel": "Analytical & Electrochemistry",
+    "productCount": 24
+  },
+  {
+    "slug": "water-purification",
+    "name": "Water Purification",
+    "discipline": "lab-infrastructure",
+    "disciplineLabel": "Lab Infrastructure & Water Systems",
+    "productCount": 22
+  },
+  {
+    "slug": "microbiological-equipment",
+    "name": "Microbiological Equipment",
+    "discipline": "molecular-microbiology",
+    "disciplineLabel": "Molecular, PCR & Microbiology",
+    "productCount": 21
+  },
+  {
+    "slug": "organic-element-analysis-and-pretreatment",
+    "name": "Organic Element Analysis and Pretreatment",
+    "discipline": "analytical-chemistry",
+    "disciplineLabel": "Analytical & Electrochemistry",
+    "productCount": 20
+  },
+  {
+    "slug": "water-bath",
+    "name": "Water Bath",
+    "discipline": "sample-prep-thermal",
+    "disciplineLabel": "Sample Prep & Thermal Systems",
+    "productCount": 19
+  },
+  {
+    "slug": "blood-bank-equipment",
+    "name": "Blood Bank Equipment",
+    "discipline": "sterilization-cold-chain",
+    "disciplineLabel": "Sterilization & Cold Chain",
+    "productCount": 17
+  },
+  {
+    "slug": "lab-mills-and-vibrating-sieve",
+    "name": "Lab Mills and Vibrating Sieve",
+    "discipline": "sample-prep-thermal",
+    "disciplineLabel": "Sample Prep & Thermal Systems",
+    "productCount": 17
+  },
+  {
+    "slug": "environment-monitor",
+    "name": "Environment Monitor",
+    "discipline": "biosafety-clean-air",
+    "disciplineLabel": "Biosafety & Clean Air",
+    "productCount": 17
+  },
+  {
+    "slug": "clean-room-project",
+    "name": "Clean Room Project",
+    "discipline": "biosafety-clean-air",
+    "disciplineLabel": "Biosafety & Clean Air",
+    "productCount": 17
+  },
+  {
+    "slug": "concentrator",
+    "name": "Concentrator",
+    "discipline": "sample-prep-thermal",
+    "disciplineLabel": "Sample Prep & Thermal Systems",
+    "productCount": 14
+  },
+  {
+    "slug": "laboratory-equipment",
+    "name": "Laboratory Equipment",
+    "discipline": "lab-infrastructure",
+    "disciplineLabel": "Lab Infrastructure & Water Systems",
+    "productCount": 13
+  },
+  {
+    "slug": "elisa-reader-and-washer",
+    "name": "Elisa Reader and Washer",
+    "discipline": "diagnostics-pathology",
+    "disciplineLabel": "Clinical Diagnostics & Pathology",
+    "productCount": 12
+  },
+  {
+    "slug": "freeze-dryer",
+    "name": "Freeze Dryer",
+    "discipline": "sterilization-cold-chain",
+    "disciplineLabel": "Sterilization & Cold Chain",
+    "productCount": 11
+  },
+  {
+    "slug": "animal-supplies",
+    "name": "Animal Supplies",
+    "discipline": "lab-infrastructure",
+    "disciplineLabel": "Lab Infrastructure & Water Systems",
+    "productCount": 10
+  },
+  {
+    "slug": "chromatography-systems",
+    "name": "Chromatography Systems",
+    "discipline": "analytical-chemistry",
+    "disciplineLabel": "Analytical & Electrochemistry",
+    "productCount": 9
+  },
+  {
+    "slug": "environmental-test-chambers",
+    "name": "Environmental Test Chambers",
+    "discipline": "sample-prep-thermal",
+    "disciplineLabel": "Sample Prep & Thermal Systems",
+    "productCount": 8
+  },
+  {
+    "slug": "lab-furniture",
+    "name": "Lab Furniture",
+    "discipline": "lab-infrastructure",
+    "disciplineLabel": "Lab Infrastructure & Water Systems",
+    "productCount": 8
+  },
+  {
+    "slug": "filtration-apparatus-consumable",
+    "name": "Filtration Apparatus & Consumable",
+    "discipline": "lab-infrastructure",
+    "disciplineLabel": "Lab Infrastructure & Water Systems",
+    "productCount": 3
+  },
+  {
+    "slug": "laboratory-diagnostics",
+    "name": "Laboratory Diagnostics",
+    "discipline": "diagnostics-pathology",
+    "disciplineLabel": "Clinical Diagnostics & Pathology",
+    "productCount": 3
+  },
+  {
+    "slug": "dental-clinical",
+    "name": "Dental Clinical",
+    "discipline": "surgical-clinical-care",
+    "disciplineLabel": "Surgical & Clinical Care",
+    "productCount": 2
+  },
+  {
+    "slug": "ice-maker",
+    "name": "Ice Maker",
+    "discipline": "sterilization-cold-chain",
+    "disciplineLabel": "Sterilization & Cold Chain",
+    "productCount": 2
+  },
+  {
+    "slug": "seal-integrity-testing",
+    "name": "Seal Integrity Testing",
+    "discipline": "analytical-chemistry",
+    "disciplineLabel": "Analytical & Electrochemistry",
+    "productCount": 2
+  },
+  {
+    "slug": "food-security-testing",
+    "name": "Food Security Testing",
+    "discipline": "analytical-chemistry",
+    "disciplineLabel": "Analytical & Electrochemistry",
+    "productCount": 2
+  },
+  {
+    "slug": "minimally-invasive-surgery",
+    "name": "Minimally Invasive Surgery",
+    "discipline": "surgical-clinical-care",
+    "disciplineLabel": "Surgical & Clinical Care",
+    "productCount": 2
+  },
+  {
+    "slug": "orthopedics",
+    "name": "Orthopedics",
+    "discipline": "surgical-clinical-care",
+    "disciplineLabel": "Surgical & Clinical Care",
+    "productCount": 2
+  },
+  {
+    "slug": "hospital-infrastructure",
+    "name": "Hospital Infrastructure",
+    "discipline": "surgical-clinical-care",
+    "disciplineLabel": "Surgical & Clinical Care",
+    "productCount": 2
+  },
+  {
+    "slug": "cardiology",
+    "name": "Cardiology",
+    "discipline": "surgical-clinical-care",
+    "disciplineLabel": "Surgical & Clinical Care",
+    "productCount": 1
+  },
+  {
+    "slug": "renal-care",
+    "name": "Renal Care",
+    "discipline": "surgical-clinical-care",
+    "disciplineLabel": "Surgical & Clinical Care",
+    "productCount": 1
+  }
+]
