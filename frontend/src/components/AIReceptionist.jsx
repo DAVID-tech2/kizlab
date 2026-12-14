@@ -14,25 +14,25 @@ function OfficialWhatsAppIcon({ className = 'w-7 h-7' }) {
 
 const SUPPORT_COPY = {
   en: {
-    title: 'KIZLAB Support Desk',
-    status: 'Online · Ready to help',
-    calloutTitle: 'Live Support Online',
-    calloutBody: 'Hi! We are live and ready to help you with equipment, quotes, or delivery.',
-    typing: 'Support team is typing...',
+    title: 'KIZLAB AI Support',
+    status: 'AI Assistant · Live & ready to help',
+    calloutTitle: 'KIZLAB AI Assistant · Live',
+    calloutBody: 'Hi! I’m KIZLAB’s AI Assistant—live 24/7 to help you with equipment, specs, quotes, or delivery.',
+    typing: 'KIZLAB AI Assistant is typing...',
   },
   tr: {
-    title: 'KIZLAB Destek Hattı',
-    status: 'Çevrimiçi · Yardıma hazır',
-    calloutTitle: 'Canlı Destek Çevrimiçi',
-    calloutBody: 'Merhaba! Ekipman, teklif veya teslimat konusunda size yardımcı olmaya hazırız.',
-    typing: 'Destek ekibi yazıyor...',
+    title: 'KIZLAB Yapay Zeka Destek',
+    status: 'Yapay Zeka Asistanı · Çevrimiçi',
+    calloutTitle: 'KIZLAB Yapay Zeka Asistanı',
+    calloutBody: 'Merhaba! KIZLAB Yapay Zeka Asistanı olarak ekipman, teklif ve teslimat konusunda 7/24 yardıma hazırım.',
+    typing: 'KIZLAB Yapay Zeka Asistanı yazıyor...',
   },
   fr: {
-    title: 'Support Client KIZLAB',
-    status: 'En ligne · Prêt à vous aider',
-    calloutTitle: 'Support en Ligne',
-    calloutBody: 'Bonjour ! Nous sommes en ligne et prêts à vous aider pour vos équipements ou devis.',
-    typing: 'Le support est en train d’écrire...',
+    title: 'Support IA KIZLAB',
+    status: 'Assistant IA · En ligne & prêt à aider',
+    calloutTitle: 'Assistant IA KIZLAB · En ligne',
+    calloutBody: 'Bonjour ! Je suis l’Assistant IA KIZLAB—disponible 24h/24 pour vos équipements, devis ou livraisons.',
+    typing: 'L’Assistant IA KIZLAB écrit...',
   },
 };
 
