@@ -62,7 +62,11 @@ app.use((err, _req, res, _next) => {
   res.status(err.status || 500).json({ error: err.message || 'Internal server error' });
 });
 
-app.listen(PORT, () => {
-  console.log(`[KIZLAB API] Listening on http://localhost:${PORT}`);
-  warmRagCache();
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`[KIZLAB API] Listening on http://localhost:${PORT}`);
+    warmRagCache();
+  });
+}
+
+export default app;
