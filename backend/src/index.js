@@ -12,16 +12,29 @@ initFirebaseAdmin();
 const app = express();
 const PORT = Number(process.env.PORT) || 4000;
 
-const allowedOrigins = (process.env.ALLOWED_ORIGINS || 'http://localhost:5173')
+const defaultOrigins = [
+  'http://localhost:5173',
+  'https://kizlab.web.app',
+  'https://kizlab.firebaseapp.com',
+];
+
+const envOrigins = (process.env.ALLOWED_ORIGINS || '')
   .split(',')
-  .map((s) => s.trim())
+  .map((s) => s.trim().replace(/\/$/, ''))
   .filter(Boolean);
 
-app.use(helmet());
+const allowedOrigins = [...new Set([...defaultOrigins, ...envOrigins])];
+
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+  })
+);
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
+      const normalized = origin ? origin.replace(/\/$/, '') : '';
+      if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(normalized)) {
         return callback(null, true);
       }
       return callback(new Error(`CORS blocked for origin: ${origin}`));

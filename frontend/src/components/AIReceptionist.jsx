@@ -37,17 +37,35 @@ export default function AIReceptionist() {
     setLoading(true);
 
     try {
-      const res = await fetch(`${API_BASE_URL}/api/chat`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: trimmed,
-          history: messages.slice(-6).map((m) => ({ role: m.role, content: m.content })),
-          language,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Chat request failed');
+      let res = null;
+      let data = null;
+      let lastErr = null;
+
+      // Retry once to handle Render free-tier cold starts smoothly
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          res = await fetch(`${API_BASE_URL}/api/chat`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message: trimmed,
+              history: messages.slice(-6).map((m) => ({ role: m.role, content: m.content })),
+              language,
+            }),
+          });
+          data = await res.json();
+          if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+          lastErr = null;
+          break;
+        } catch (err) {
+          lastErr = err;
+          if (attempt === 1) {
+            await new Promise((r) => setTimeout(r, 1500));
+          }
+        }
+      }
+
+      if (lastErr) throw lastErr;
 
       setMessages((prev) => [
         ...prev,
@@ -57,12 +75,13 @@ export default function AIReceptionist() {
           matchedProducts: data.matchedProducts || [],
         },
       ]);
-    } catch {
+    } catch (err) {
+      console.error('[KIZLAB AI Receptionist]', err);
       setMessages((prev) => [
         ...prev,
         {
           role: 'assistant',
-          content: `Our AI Receptionist is temporarily offline. Please reach KIZLAB directly at ${CONTACT_INFO.phoneDisplay}, WhatsApp ${CONTACT_INFO.whatsappDisplay}, or ${CONTACT_INFO.email}.`,
+          content: `Our AI Receptionist could not reach the server right now. Please reach KIZLAB directly at ${CONTACT_INFO.phoneDisplay}, WhatsApp ${CONTACT_INFO.whatsappDisplay}, or ${CONTACT_INFO.email}.`,
         },
       ]);
     } finally {
