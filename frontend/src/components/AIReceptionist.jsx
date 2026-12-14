@@ -106,6 +106,24 @@ const SUPPORT_COPY = {
   },
 };
 
+function formatMessageText(text) {
+  const cleaned = String(text || '')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/^[-*_]{3,}\s*$/gm, '')
+    .trim();
+  const parts = cleaned.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={idx} className="font-bold">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <span key={idx}>{part}</span>;
+  });
+}
+
 export default function AIReceptionist() {
   const { language, dict } = useLanguage();
   const [open, setOpen] = useState(false);
@@ -339,7 +357,7 @@ export default function AIReceptionist() {
                       : 'bg-white text-navy border border-navy/10 shadow-sm rounded-bl-sm'
                   }`}
                 >
-                  {m.content}
+                  {formatMessageText(m.content)}
                 </div>
                 {m.matchedProducts?.length > 0 && (
                   <div className="mt-1.5 flex flex-wrap gap-1 max-w-[85%]">
