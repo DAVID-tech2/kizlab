@@ -17,15 +17,15 @@ export default function ProductCard({ product, onSelect }) {
 
   return (
     <article className="group rounded-2xl bg-white border border-navy/10 shadow-glass overflow-hidden flex flex-col hover:shadow-glass-lg hover:-translate-y-0.5 transition-all duration-200">
-      {/* Image Container */}
-      <div className="relative h-52 bg-white flex items-center justify-center p-4 overflow-hidden border-b border-navy/5">
+      {/* Image Container — generous full-bleed product framing */}
+      <div className="relative h-60 sm:h-64 bg-white flex items-center justify-center p-1.5 sm:p-2 overflow-hidden border-b border-navy/5">
         <img
           src={src}
           alt={product.name}
           loading="lazy"
           onError={() => setImgFailed(true)}
-          className={`max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105 ${
-            isFallback ? 'opacity-40 max-h-28' : ''
+          className={`transition-transform duration-300 group-hover:scale-105 ${
+            isFallback ? 'opacity-40 max-h-28 object-contain' : 'w-[94%] h-[94%] object-contain'
           }`}
         />
 

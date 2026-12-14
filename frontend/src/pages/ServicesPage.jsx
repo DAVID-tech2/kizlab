@@ -4,7 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 
 const PILLARS = [
   {
-    image: '/hero/hero-ug-1.jpg',
+    image: '/editorial/lab-diagnostics.jpg',
     title: 'Turnkey Laboratory Design & Equipment Sizing',
     points: [
       'Workflow-based clinical & molecular laboratory planning',
@@ -13,16 +13,16 @@ const PILLARS = [
     ],
   },
   {
-    image: '/hero/hero-5.jpg',
+    image: '/editorial/hospital-tech.jpg',
     title: 'Global OEM Procurement & Cross-Border Export',
     points: [
-      'Direct sourcing of CE & ISO 13485 medical instruments and reagents',
+      'Direct sourcing of CE & ISO 13485 medical instruments via our Türkiye & European supply partners',
       'Customs clearance & freight dispatch from Uganda to DRC & South Sudan',
       'Temperature-monitored cold-chain delivery for reagents & freezers',
     ],
   },
   {
-    image: '/hero/hero-ug-2.jpg',
+    image: '/editorial/lab-microscope.jpg',
     title: 'On-Site Commissioning, Calibration & Training',
     points: [
       'Certified installation & factory calibration verification',
@@ -31,7 +31,7 @@ const PILLARS = [
     ],
   },
   {
-    image: '/hero/hero-3.jpg',
+    image: '/editorial/lab-chemistry.jpg',
     title: 'Preventive Maintenance Contracts (PMCs) & Spares',
     points: [
       'Scheduled preventive calibration to protect clinical uptime',

@@ -47,65 +47,15 @@ const HERO_SLIDES = [
 ];
 
 const TRUSTED_INSTITUTIONS = [
-  { name: 'Jinja Regional Referral Hospital', city: 'Jinja, Uganda', logo: 'shield-cross', color: '#BE123C' },
-  { name: 'Makerere Clinical Research Lab', city: 'Kampala, Uganda', logo: 'dna-helix', color: '#0F172A' },
-  { name: 'Nsambya Diagnostic Centre', city: 'Kampala, Uganda', logo: 'pulse-heart', color: '#BE123C' },
-  { name: 'Mbarara Medical Laboratories', city: 'Mbarara, Uganda', logo: 'lab-flask', color: '#0F172A' },
-  { name: 'Goma Central Surgical Clinic', city: 'Goma, DRC', logo: 'medical-star', color: '#BE123C' },
-  { name: 'Juba Maternal & Child Hospital', city: 'Juba, South Sudan', logo: 'shield-cross', color: '#0F172A' },
-  { name: 'Entebbe Public Health Institute', city: 'Entebbe, Uganda', logo: 'microscope', color: '#BE123C' },
-  { name: 'Jinja Specialist Medical Centre', city: 'Jinja, Uganda', logo: 'pulse-heart', color: '#0F172A' },
-  { name: 'Bukavu Reference Laboratory', city: 'Bukavu, DRC', logo: 'lab-flask', color: '#BE123C' },
-  { name: 'Lira Biomedical Diagnostics', city: 'Lira, Uganda', logo: 'dna-helix', color: '#0F172A' },
+  { name: 'KING FAISAL', sub: 'HOSPITAL RWANDA', logo: '/partners/king-faisal.png' },
+  { name: 'INKURU NZIZA', sub: 'ORTHOPEDIC SPECIALIZED HOSPITAL', logo: '/partners/inkuru-nziza.png' },
+  { name: 'RMTH', sub: 'MILITARY TEACHING HOSPITAL', logo: '/partners/rmth.png' },
+  { name: 'Kacyiru District Hospital', sub: 'CLINICAL & MATERNAL CARE', logo: '/partners/kacyiru.png' },
+  { name: 'CHUK', sub: 'UNIVERSITY TEACHING HOSPITAL', logo: '/partners/chuk.png' },
+  { name: 'CHUB', sub: 'UNIVERSITY TEACHING HOSPITAL', logo: '/partners/chub.png' },
+  { name: 'RMS', sub: 'MEDICAL SUPPLY INSTITUTION', logo: '/partners/rms.png' },
+  { name: 'OATH AFRICA', sub: 'HEALTHCARE & RESEARCH PARTNER', logo: '/partners/oath-africa.png' },
 ];
-
-function PartnerLogo({ logo, color }) {
-  return (
-    <div
-      className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 bg-white border border-navy/10 shadow-sm"
-      aria-hidden="true"
-    >
-      {logo === 'shield-cross' && (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
-          <path d="M18 3L6 8V17C6 24.5 11.1 30.8 18 33C24.9 30.8 30 24.5 30 17V8L18 3Z" fill={color} fillOpacity="0.12" stroke={color} strokeWidth="2" />
-          <path d="M18 11V23M12 17H24" stroke={color} strokeWidth="2.8" strokeLinecap="round" />
-        </svg>
-      )}
-      {logo === 'dna-helix' && (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
-          <path d="M11 6C11 13 25 13 25 18C25 23 11 23 11 30" stroke={color} strokeWidth="2.2" strokeLinecap="round" />
-          <path d="M25 6C25 13 11 13 11 18C11 23 25 23 25 30" stroke="#BE123C" strokeWidth="2.2" strokeLinecap="round" />
-          <path d="M13 10H23M13 26H23" stroke={color} strokeWidth="1.6" strokeLinecap="round" />
-        </svg>
-      )}
-      {logo === 'pulse-heart' && (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
-          <circle cx="18" cy="18" r="14" fill={color} fillOpacity="0.1" stroke={color} strokeWidth="1.8" />
-          <path d="M7 18H13L15.5 11.5L19.5 24.5L22 18H29" stroke={color} strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      )}
-      {logo === 'lab-flask' && (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
-          <path d="M14 6H22M15 6V14L8.5 26.5C7.8 27.8 8.7 29.5 10.2 29.5H25.8C27.3 29.5 28.2 27.8 27.5 26.5L21 14V6" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M11.5 22.5H24.5L26.8 27.2C27 27.7 26.7 28.5 26 28.5H10C9.3 28.5 9 27.7 9.2 27.2L11.5 22.5Z" fill={color} fillOpacity="0.22" />
-        </svg>
-      )}
-      {logo === 'medical-star' && (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
-          <circle cx="18" cy="18" r="14" stroke={color} strokeWidth="1.8" fill={color} fillOpacity="0.08" />
-          <path d="M18 8V28M9.3 13L26.7 23M26.7 13L9.3 23" stroke={color} strokeWidth="2.4" strokeLinecap="round" />
-        </svg>
-      )}
-      {logo === 'microscope' && (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
-          <path d="M15 7L20 12L15 17L10 12L15 7Z" fill={color} fillOpacity="0.18" stroke={color} strokeWidth="1.8" />
-          <path d="M18 14C23 14 26 17.5 26 22.5C26 26 23 28.5 18 28.5H9" stroke={color} strokeWidth="2.2" strokeLinecap="round" />
-          <path d="M11 23H20" stroke="#BE123C" strokeWidth="2.2" strokeLinecap="round" />
-        </svg>
-      )}
-    </div>
-  );
-}
 
 const TESTIMONIALS = [
   {
@@ -399,12 +349,19 @@ export default function HomePage() {
             {[...TRUSTED_INSTITUTIONS, ...TRUSTED_INSTITUTIONS].map((inst, i) => (
               <div
                 key={`${inst.name}-${i}`}
-                className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-surface border border-navy/10 whitespace-nowrap shadow-sm"
+                className="flex items-center gap-3.5 px-5 py-3.5 rounded-2xl bg-white border border-navy/10 whitespace-nowrap shadow-glass"
               >
-                <PartnerLogo logo={inst.logo} color={inst.color} />
+                <img
+                  src={inst.logo}
+                  alt={inst.name}
+                  loading="lazy"
+                  className="h-10 w-10 object-contain shrink-0"
+                />
                 <div className="leading-tight">
-                  <div className="text-xs sm:text-sm font-extrabold text-navy">{inst.name}</div>
-                  <div className="text-[11px] font-semibold text-slate-500">{inst.city}</div>
+                  <div className="text-sm font-extrabold text-navy tracking-tight">{inst.name}</div>
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                    {inst.sub}
+                  </div>
                 </div>
               </div>
             ))}
@@ -445,41 +402,45 @@ export default function HomePage() {
       <section className="py-16 bg-white border-y border-navy/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Slate Navy Card */}
+            {/* Left Slate Navy Card — Netumed Türkiye Alliance */}
             <div className="lg:col-span-5">
               <div className="rounded-3xl bg-navy text-white overflow-hidden shadow-glass-lg border border-navy/20">
                 <div className="h-44 overflow-hidden relative">
                   <img
-                    src="/hero/hero-ug-2.jpg"
-                    alt="KIZLAB Global Clinical Alliance"
-                    className="w-full h-full object-cover opacity-85"
+                    src="/editorial/hospital-tech.jpg"
+                    alt="Netumed Türkiye Direct Supply Alliance"
+                    className="w-full h-full object-cover opacity-75"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent" />
                 </div>
                 <div className="p-7 -mt-6 relative space-y-4">
-                  <span className="inline-block px-3 py-1 rounded-full bg-crimson text-white text-[11px] font-bold uppercase tracking-wider">
-                    Established 2026 · Uganda
-                  </span>
+                  <div className="flex items-center gap-2.5">
+                    <CountryFlag code="TR" className="w-7 h-5 rounded shadow-sm border border-white/20" />
+                    <span className="px-3 py-1 rounded-full bg-crimson text-white text-[11px] font-bold uppercase tracking-wider">
+                      Direct Supply Partner · Türkiye
+                    </span>
+                  </div>
                   <h3 className="text-2xl font-extrabold leading-snug">
-                    KIZLAB Global Manufacturing &amp; Technical Alliance
+                    Netumed Türkiye Alliance
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    Connecting Uganda directly with certified European, Turkish, and international medical equipment manufacturers.
+                    Connecting Uganda directly with advanced European and Turkish medical manufacturing centers in Türkiye.
                   </p>
                   <div className="flex flex-wrap gap-2.5 pt-2">
                     <a
-                      href={CONTACT_INFO.phoneHref}
+                      href="tel:+905333767543"
                       className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-crimson text-white text-xs font-bold border border-white/15 transition-colors"
                     >
                       <Phone className="w-3.5 h-3.5" />
-                      {CONTACT_INFO.phoneDisplay}
+                      Türkiye Desk: +90 533 376 75 43
                     </a>
                     <a
-                      href={CONTACT_INFO.emailHref}
+                      href="https://www.netumed.com"
+                      target="_blank"
+                      rel="noreferrer"
                       className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-navy hover:bg-rose-tint hover:text-crimson text-xs font-bold transition-colors"
                     >
-                      <Mail className="w-3.5 h-3.5" />
-                      {CONTACT_INFO.email}
+                      www.netumed.com ↗
                     </a>
                   </div>
                 </div>
@@ -492,13 +453,13 @@ export default function HomePage() {
                 Global Alliance &amp; <span className="text-crimson">Clinical Capacity</span>
               </h2>
               <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-                Founded in 2026 in Uganda, <strong>KIZLAB</strong> integrates continuous clinical capacity building and direct international manufacturing alliances into every hospital and laboratory project we deliver.
+                Founded in 2026 in Uganda, <strong>KIZLAB</strong> integrates continuous clinical capacity building and direct international manufacturing partnerships into every hospital and laboratory project. Through our direct strategic supply alliance with <strong>Netumed (Türkiye)</strong>, we maintain a direct technology and procurement highway between Türkiye and East &amp; Central Africa.
               </p>
               <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-                Through our direct OEM partnerships across Europe, Türkiye, and Asia, healthcare institutions in Uganda—along with cross-border institutional buyers in the Democratic Republic of the Congo and South Sudan—gain dependable access to CE and ISO 13485 certified medical systems, rapid air-freight logistics, genuine spare parts pipelines, and tier-3 engineering escalation.
+                Through this direct partnership, healthcare institutions in Uganda—along with cross-border institutional buyers in the Democratic Republic of the Congo and South Sudan—access European CE and ISO 13485 certified medical systems sourced from Türkiye and Europe, backed by rapid factory air-freight logistics, genuine OEM spare parts pipelines, and tier-3 technical escalation.
               </p>
               <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-                Our mission centers on long-term local empowerment: we train hospital laboratory technologists and biomedical teams to operate, calibrate, and maintain life-saving equipment with maximum clinical uptime.
+                Our shared mission is local empowerment: investing in Ugandan and regional biomedical teams so clinicians and technologists can install, calibrate, and maintain life-saving equipment with maximum uptime.
               </p>
             </div>
           </div>
@@ -593,12 +554,12 @@ export default function HomePage() {
                   to={`/catalogue?discipline=${d.id}`}
                   className="group rounded-2xl bg-white border border-navy/10 shadow-glass overflow-hidden hover:border-crimson/40 hover:shadow-glass-lg hover:-translate-y-0.5 transition-all flex flex-col"
                 >
-                  <div className="relative h-36 bg-surface p-4 flex items-center justify-center border-b border-navy/5">
+                  <div className="relative h-48 sm:h-52 bg-white p-2 flex items-center justify-center border-b border-navy/5">
                     <img
                       src={meta.image || '/kizlab-logo.jpg'}
                       alt={d.name}
                       loading="lazy"
-                      className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
+                      className="w-[92%] h-[92%] object-contain group-hover:scale-105 transition-transform duration-300"
                     />
                     {meta.count > 0 && (
                       <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-white text-navy text-[11px] font-extrabold border border-navy/10 shadow-sm">
@@ -677,7 +638,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            {/* Cross-Border Supply Destinations */}
+            {/* Cross-Border Supply Destinations + Türkiye Direct Sourcing Partner */}
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
               {[
                 {
@@ -694,10 +655,20 @@ export default function HomePage() {
                   desc: dict.regions.ssDesc,
                   route: 'Supplied from Uganda → Juba · Regional Facilities',
                 },
+                {
+                  flag: 'TR',
+                  title: 'Türkiye',
+                  role: 'Direct Manufacturing & Sourcing Partner',
+                  desc: 'Our direct European & Turkish medical equipment sourcing hub in partnership with Netumed—delivering CE & ISO 13485 instruments and OEM spare parts straight to our Uganda headquarters.',
+                  route: 'Direct Factory Sourcing → Jinja City, Uganda',
+                  wide: true,
+                },
               ].map((dest) => (
                 <div
                   key={dest.title}
-                  className="rounded-3xl bg-surface border border-navy/10 p-6 sm:p-7 flex flex-col justify-between hover:shadow-glass transition-shadow"
+                  className={`rounded-3xl bg-surface border border-navy/10 p-6 sm:p-7 flex flex-col justify-between hover:shadow-glass transition-shadow ${
+                    dest.wide ? 'sm:col-span-2' : ''
+                  }`}
                 >
                   <div>
                     <div className="flex items-center gap-3">

@@ -36,5 +36,18 @@ export function CountryFlag({ code, className = 'w-6 h-4 rounded-[3px] shadow-sm
       </svg>
     );
   }
+  if (code === 'TR') {
+    return (
+      <svg viewBox="0 0 36 24" className={className} aria-label="Türkiye Flag">
+        <rect width="36" height="24" fill="#E30A17" />
+        <circle cx="14.5" cy="12" r="6" fill="#FFFFFF" />
+        <circle cx="16.2" cy="12" r="4.8" fill="#E30A17" />
+        <polygon
+          points="21.5,9.3 22.4,11.1 24.4,11.1 22.8,12.3 23.4,14.2 21.5,13 19.6,14.2 20.2,12.3 18.6,11.1 20.6,11.1"
+          fill="#FFFFFF"
+        />
+      </svg>
+    );
+  }
   return null;
 }

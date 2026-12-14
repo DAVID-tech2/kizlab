@@ -30,19 +30,19 @@ export default function AboutPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-3 gap-6">
         {[
           {
-            image: '/hero/hero-4.jpg',
+            image: '/editorial/lab-microscope.jpg',
             title: 'Clinical Reliability First',
             desc: 'We curate instruments engineered for demanding hospital workloads, stable calibration, and long-term spare parts availability.',
           },
           {
-            image: '/hero/hero-ug-1.jpg',
+            image: '/editorial/lab-diagnostics.jpg',
             title: 'Verified Regulatory Standards',
-            desc: 'Equipment aligned with ISO 13485, CE Marking, EN 12469, and international biosafety benchmarks.',
+            desc: 'Equipment aligned with ISO 13485, CE Marking, EN 12469, and international biosafety benchmarks sourced directly through our Türkiye & European supply partners.',
           },
           {
-            image: '/hero/hero-ug-2.jpg',
+            image: '/editorial/lab-chemistry.jpg',
             title: 'Local Engineering Ownership',
-            desc: 'From our Uganda headquarters, our specialists support installation, operator training, calibration, and preventive maintenance.',
+            desc: 'From our Jinja City, Uganda headquarters, our specialists support installation, operator training, calibration, and preventive maintenance.',
           },
         ].map((item) => (
           <div key={item.title} className="rounded-3xl bg-white border border-navy/10 shadow-glass overflow-hidden flex flex-col">

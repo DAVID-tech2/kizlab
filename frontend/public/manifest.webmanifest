@@ -1,0 +1,25 @@
+{
+  "name": "KIZLAB — Biomedical Equipment & Lab Solutions",
+  "short_name": "KIZLAB",
+  "description": "Biomedical equipment, laboratory solutions, chemicals, and technical lifecycle support headquartered in Jinja City, Uganda.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0F172A",
+  "icons": [
+    {
+      "src": "/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

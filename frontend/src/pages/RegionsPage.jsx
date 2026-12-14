@@ -101,6 +101,38 @@ export default function RegionsPage() {
           </div>
         </div>
 
+        {/* Direct Sourcing Partner: Türkiye */}
+        <div className="rounded-3xl bg-white border border-navy/10 shadow-glass p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-2.5 max-w-2xl">
+            <div className="flex items-center gap-3">
+              <CountryFlag code="TR" className="w-9 h-6 rounded shadow-sm border border-navy/10" />
+              <span className="px-3 py-1 rounded-full bg-rose-tint text-crimson text-xs font-bold border border-coral/40">
+                Direct Manufacturing &amp; Sourcing Partner
+              </span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-navy">Türkiye — Netumed Strategic Alliance</h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              KIZLAB partners directly with Netumed in Türkiye to source European CE and ISO 13485 certified medical equipment, laboratory systems, and genuine OEM spare parts for delivery to our Uganda headquarters and regional institutional clients.
+            </p>
+          </div>
+          <div className="flex flex-col gap-2 shrink-0">
+            <a
+              href="tel:+905333767543"
+              className="px-4 py-2.5 rounded-xl bg-navy text-white text-xs font-bold text-center"
+            >
+              Türkiye Desk: +90 533 376 75 43
+            </a>
+            <a
+              href="https://www.netumed.com"
+              target="_blank"
+              rel="noreferrer"
+              className="px-4 py-2.5 rounded-xl border border-navy/15 text-navy hover:bg-surface text-xs font-bold text-center"
+            >
+              www.netumed.com ↗
+            </a>
+          </div>
+        </div>
+
         <div className="pt-4 text-center">
           <Link
             to="/catalogue"

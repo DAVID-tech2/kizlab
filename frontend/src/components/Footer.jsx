@@ -42,6 +42,10 @@ export default function Footer() {
                 <CountryFlag code="SS" className="w-4 h-3 rounded-[2px]" />
                 South Sudan
               </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-white/5 text-slate-200 border border-white/10">
+                <CountryFlag code="TR" className="w-4 h-3 rounded-[2px]" />
+                Türkiye (Sourcing)
+              </span>
             </div>
 
             {/* Social Media Icons: Facebook, TikTok, LinkedIn, WhatsApp */}
