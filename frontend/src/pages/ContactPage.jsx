@@ -198,7 +198,7 @@ export default function ContactPage() {
                   onChange={(e) => setForm({ ...form, region: e.target.value })}
                   className="w-full px-4 py-3 rounded-xl border border-navy/15 bg-white text-sm text-navy focus:outline-none focus:ring-2 focus:ring-crimson/40"
                 >
-                  <option value="Uganda">Uganda (Main Branch &amp; Nationwide Delivery)</option>
+                  <option value="Uganda">Uganda (Nationwide Delivery)</option>
                   <option value="Democratic Republic of the Congo (DRC)">
                     Democratic Republic of the Congo (Cross-Border Supply from Uganda)
                   </option>

@@ -166,9 +166,19 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-300">
           <p>© {new Date().getFullYear()} KIZLAB (Est. 2026, Uganda). {dict.footer.rights}</p>
-          <p>Uganda HQ · Supplying DRC &amp; South Sudan</p>
+          <p>
+            Developed by{' '}
+            <a
+              href="https://aklon.tech"
+              target="_blank"
+              rel="noreferrer"
+              className="font-bold text-coral hover:text-white underline underline-offset-4 transition-colors"
+            >
+              AKLON
+            </a>
+          </p>
         </div>
       </div>
     </footer>

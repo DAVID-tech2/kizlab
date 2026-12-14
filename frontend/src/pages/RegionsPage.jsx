@@ -54,13 +54,13 @@ export default function RegionsPage() {
               </span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold">Uganda — Gabula Road, Jinja City</h2>
-            <p className="text-sm text-slate-300">
-              Founded in 2026, KIZLAB operates exclusively from our headquarters on Gabula Road, Jinja City, Uganda—serving as our sole main branch, biomedical workshop, spare-parts depot, and regional export hub.
+            <p className="text-sm sm:text-base text-slate-300">
+              Founded in 2026, KIZLAB operates from our headquarters on Gabula Road, Jinja City, Uganda—serving as our central biomedical workshop, spare-parts depot, and regional dispatch hub.
             </p>
           </div>
-          <div className="lg:col-span-7 space-y-2.5 text-sm text-slate-200">
+          <div className="lg:col-span-7 space-y-2.5 text-sm sm:text-base text-slate-200">
             {[
-              'Main & only KIZLAB physical branch and biomedical engineering workshop in Uganda',
+              'KIZLAB headquarters and biomedical engineering workshop on Gabula Road, Jinja City',
               'Nationwide hospital, clinic, university & diagnostic lab delivery across Uganda',
               'Central customs documentation, inspection & dispatch for all cross-border orders',
             ].map((pt) => (

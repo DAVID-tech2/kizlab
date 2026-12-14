@@ -58,11 +58,11 @@ export default function ProductCard({ product, onSelect }) {
         )}
         <h3
           onClick={() => onSelect?.(product)}
-          className="text-sm font-bold text-navy line-clamp-2 cursor-pointer hover:text-crimson transition-colors"
+          className="text-[15px] font-bold text-navy line-clamp-2 cursor-pointer hover:text-crimson transition-colors leading-snug"
         >
           {product.name}
         </h3>
-        <p className="mt-2 text-xs text-slate-600 line-clamp-2 leading-relaxed flex-1">
+        <p className="mt-2 text-[13px] text-slate-600 line-clamp-2 leading-relaxed flex-1">
           {product.summary || product.description}
         </p>
 

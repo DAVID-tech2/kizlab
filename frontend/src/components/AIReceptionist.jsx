@@ -34,7 +34,6 @@ export default function AIReceptionist() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [waking, setWaking] = useState(false);
   const [messages, setMessages] = useState([{ role: 'assistant', content: dict.ai.welcome }]);
   const endRef = useRef(null);
 
@@ -75,16 +74,12 @@ export default function AIReceptionist() {
     setMessages(nextMessages);
     setInput('');
     setLoading(true);
-    setWaking(false);
-
-    const wakeTimer = setTimeout(() => setWaking(true), 4500);
 
     try {
       let res = null;
       let data = null;
       let lastErr = null;
 
-      // Up to 3 attempts with progressive backoff to survive Render free-tier cold starts smoothly
       for (let attempt = 1; attempt <= 3; attempt++) {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 45000);
@@ -108,8 +103,7 @@ export default function AIReceptionist() {
           clearTimeout(timeout);
           lastErr = err;
           if (attempt < 3) {
-            setWaking(true);
-            await new Promise((r) => setTimeout(r, attempt * 3000));
+            await new Promise((r) => setTimeout(r, attempt * 2000));
           }
         }
       }
@@ -130,12 +124,10 @@ export default function AIReceptionist() {
         ...prev,
         {
           role: 'assistant',
-          content: `The assistant is taking longer than usual to wake up—please tap send again in a few seconds, or reach KIZLAB directly at ${CONTACT_INFO.phoneDisplay}, WhatsApp ${CONTACT_INFO.whatsappDisplay}, or ${CONTACT_INFO.email}.`,
+          content: `Please try sending your message again, or reach KIZLAB directly at ${CONTACT_INFO.phoneDisplay}, WhatsApp ${CONTACT_INFO.whatsappDisplay}, or ${CONTACT_INFO.email}.`,
         },
       ]);
     } finally {
-      clearTimeout(wakeTimer);
-      setWaking(false);
       setLoading(false);
     }
   }
@@ -238,7 +230,7 @@ export default function AIReceptionist() {
             {loading && (
               <div className="flex items-center gap-2 text-xs text-crimson px-2 font-semibold">
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                <span>{waking ? 'Waking up KIZLAB AI server (first request takes ~15s)...' : 'KIZLAB AI is typing...'}</span>
+                <span>KIZLAB AI is typing...</span>
               </div>
             )}
             <div ref={endRef} />

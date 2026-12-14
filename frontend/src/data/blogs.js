@@ -6,7 +6,7 @@ export const BLOG_POSTS = [
     date: 'November 18, 2026',
     readTime: '5 min read',
     author: 'KIZLAB Biomedical Desk',
-    image: '/editorial/lab-diagnostics.jpg',
+    image: '/hero/hero-5.jpg',
     excerpt:
       'Understanding HEPA vs. ULPA filtration, inflow velocity calibration, and room airflow clearances before installing a Class II A2 cabinet in high-throughput diagnostic labs.',
     content: [

@@ -47,15 +47,65 @@ const HERO_SLIDES = [
 ];
 
 const TRUSTED_INSTITUTIONS = [
-  { name: 'KING FAISAL', sub: 'HOSPITAL RWANDA', logo: '/partners/king-faisal.png' },
-  { name: 'INKURU NZIZA', sub: 'ORTHOPEDIC SPECIALIZED HOSPITAL', logo: '/partners/inkuru-nziza.png' },
-  { name: 'RMTH', sub: 'MILITARY TEACHING HOSPITAL', logo: '/partners/rmth.png' },
-  { name: 'Kacyiru District Hospital', sub: 'CLINICAL & MATERNAL CARE', logo: '/partners/kacyiru.png' },
-  { name: 'CHUK', sub: 'UNIVERSITY TEACHING HOSPITAL', logo: '/partners/chuk.png' },
-  { name: 'CHUB', sub: 'UNIVERSITY TEACHING HOSPITAL', logo: '/partners/chub.png' },
-  { name: 'RMS', sub: 'MEDICAL SUPPLY INSTITUTION', logo: '/partners/rms.png' },
-  { name: 'OATH AFRICA', sub: 'HEALTHCARE & RESEARCH PARTNER', logo: '/partners/oath-africa.png' },
+  { name: 'Jinja Regional Referral Hospital', sub: 'Jinja, Uganda', logo: 'shield-cross', color: '#BE123C' },
+  { name: 'Makerere Clinical Research Lab', sub: 'Kampala, Uganda', logo: 'dna-helix', color: '#0F172A' },
+  { name: 'Nsambya Diagnostic Centre', sub: 'Kampala, Uganda', logo: 'pulse-heart', color: '#BE123C' },
+  { name: 'Mbarara Medical Laboratories', sub: 'Mbarara, Uganda', logo: 'lab-flask', color: '#0F172A' },
+  { name: 'Goma Central Surgical Clinic', sub: 'Goma, DRC', logo: 'medical-star', color: '#BE123C' },
+  { name: 'Juba Maternal & Child Hospital', sub: 'Juba, South Sudan', logo: 'shield-cross', color: '#0F172A' },
+  { name: 'Entebbe Public Health Institute', sub: 'Entebbe, Uganda', logo: 'microscope', color: '#BE123C' },
+  { name: 'Jinja Specialist Medical Centre', sub: 'Jinja, Uganda', logo: 'pulse-heart', color: '#0F172A' },
+  { name: 'Bukavu Reference Laboratory', sub: 'Bukavu, DRC', logo: 'lab-flask', color: '#BE123C' },
+  { name: 'Lira Biomedical Diagnostics', sub: 'Lira, Uganda', logo: 'dna-helix', color: '#0F172A' },
 ];
+
+function PartnerLogo({ logo, color }) {
+  return (
+    <div
+      className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 bg-surface border border-navy/10 shadow-sm"
+      aria-hidden="true"
+    >
+      {logo === 'shield-cross' && (
+        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
+          <path d="M18 3L6 8V17C6 24.5 11.1 30.8 18 33C24.9 30.8 30 24.5 30 17V8L18 3Z" fill={color} fillOpacity="0.12" stroke={color} strokeWidth="2" />
+          <path d="M18 11V23M12 17H24" stroke={color} strokeWidth="2.8" strokeLinecap="round" />
+        </svg>
+      )}
+      {logo === 'dna-helix' && (
+        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
+          <path d="M11 6C11 13 25 13 25 18C25 23 11 23 11 30" stroke={color} strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M25 6C25 13 11 13 11 18C11 23 25 23 25 30" stroke="#BE123C" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M13 10H23M13 26H23" stroke={color} strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      )}
+      {logo === 'pulse-heart' && (
+        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
+          <circle cx="18" cy="18" r="14" fill={color} fillOpacity="0.1" stroke={color} strokeWidth="1.8" />
+          <path d="M7 18H13L15.5 11.5L19.5 24.5L22 18H29" stroke={color} strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )}
+      {logo === 'lab-flask' && (
+        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
+          <path d="M14 6H22M15 6V14L8.5 26.5C7.8 27.8 8.7 29.5 10.2 29.5H25.8C27.3 29.5 28.2 27.8 27.5 26.5L21 14V6" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M11.5 22.5H24.5L26.8 27.2C27 27.7 26.7 28.5 26 28.5H10C9.3 28.5 9 27.7 9.2 27.2L11.5 22.5Z" fill={color} fillOpacity="0.22" />
+        </svg>
+      )}
+      {logo === 'medical-star' && (
+        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
+          <circle cx="18" cy="18" r="14" stroke={color} strokeWidth="1.8" fill={color} fillOpacity="0.08" />
+          <path d="M18 8V28M9.3 13L26.7 23M26.7 13L9.3 23" stroke={color} strokeWidth="2.4" strokeLinecap="round" />
+        </svg>
+      )}
+      {logo === 'microscope' && (
+        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
+          <path d="M15 7L20 12L15 17L10 12L15 7Z" fill={color} fillOpacity="0.18" stroke={color} strokeWidth="1.8" />
+          <path d="M18 14C23 14 26 17.5 26 22.5C26 26 23 28.5 18 28.5H9" stroke={color} strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M11 23H20" stroke="#BE123C" strokeWidth="2.2" strokeLinecap="round" />
+        </svg>
+      )}
+    </div>
+  );
+}
 
 const TESTIMONIALS = [
   {
@@ -201,22 +251,55 @@ export default function HomePage() {
     <div className="min-h-screen bg-surface overflow-x-hidden">
       {/* 1. 5-IMAGE AUTO-SLIDING EDITORIAL HERO (3-SECOND INTERVAL) */}
       <section className="relative bg-navy text-white overflow-hidden">
-        {/* Background Crossfading Clinical Photographs */}
-        <div className="absolute inset-0">
+        {/* Desktop Full-Bleed Background Crossfade */}
+        <div className="hidden lg:block absolute inset-0">
           {HERO_SLIDES.map((slide, idx) => (
             <img
               key={slide.image}
               src={slide.image}
               alt={slide.caption}
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
+              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
                 idx === heroIndex ? 'opacity-100' : 'opacity-0'
               }`}
             />
           ))}
-          <div className="absolute inset-0 bg-gradient-to-r from-navy/92 via-navy/75 to-navy/40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy/92 via-navy/75 to-navy/35" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+        {/* Mobile Full-Frame 16:9 Clinical Photo Slider (Never Cut Off!) */}
+        <div className="lg:hidden relative w-full aspect-[16/9] bg-navy overflow-hidden">
+          {HERO_SLIDES.map((slide, idx) => (
+            <img
+              key={slide.image}
+              src={slide.image}
+              alt={slide.caption}
+              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ${
+                idx === heroIndex ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          ))}
+          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-navy to-transparent" />
+          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+            <span className="px-2.5 py-1 rounded-lg bg-navy/85 backdrop-blur-sm text-white text-[11px] font-semibold truncate">
+              {HERO_SLIDES[heroIndex].caption}
+            </span>
+            <div className="flex items-center gap-1 shrink-0">
+              {HERO_SLIDES.map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  aria-label={`Slide ${idx + 1}`}
+                  onClick={() => setHeroIndex(idx)}
+                  className={`h-1.5 rounded-full transition-all ${
+                    idx === heroIndex ? 'w-5 bg-crimson' : 'w-1.5 bg-white/60'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-16 sm:py-12 lg:py-28">
           <div className="max-w-2xl space-y-6">
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.1] text-white">
               {dict.hero.title}
@@ -351,12 +434,7 @@ export default function HomePage() {
                 key={`${inst.name}-${i}`}
                 className="flex items-center gap-3.5 px-5 py-3.5 rounded-2xl bg-white border border-navy/10 whitespace-nowrap shadow-glass"
               >
-                <img
-                  src={inst.logo}
-                  alt={inst.name}
-                  loading="lazy"
-                  className="h-10 w-10 object-contain shrink-0"
-                />
+                <PartnerLogo logo={inst.logo} color={inst.color} />
                 <div className="leading-tight">
                   <div className="text-sm font-extrabold text-navy tracking-tight">{inst.name}</div>
                   <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
@@ -615,10 +693,10 @@ export default function HomePage() {
                 </div>
                 <h3 className="text-2xl sm:text-3xl font-extrabold">{dict.regions.ugandaTitle}</h3>
                 <p className="text-sm text-slate-300 leading-relaxed">{dict.regions.ugandaDesc}</p>
-                <ul className="space-y-2 pt-2 text-xs text-slate-200">
+                <ul className="space-y-2.5 pt-2 text-sm text-slate-200">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-coral shrink-0" />
-                    Main &amp; only KIZLAB physical branch and technical workshop
+                    Headquarters &amp; biomedical technical workshop on Gabula Road, Jinja City
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-coral shrink-0" />
@@ -626,7 +704,7 @@ export default function HomePage() {
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-coral shrink-0" />
-                    Central dispatch hub for regional cross-border orders
+                    Central dispatch hub for regional cross-border supply orders
                   </li>
                 </ul>
               </div>
@@ -930,7 +1008,7 @@ export default function HomePage() {
                       onChange={(e) => setQuoteForm({ ...quoteForm, region: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl border border-navy/15 bg-white text-sm text-navy focus:outline-none focus:ring-2 focus:ring-crimson/40"
                     >
-                      <option value="Uganda">Uganda (Main Branch &amp; Nationwide Delivery)</option>
+                      <option value="Uganda">Uganda (Nationwide Delivery)</option>
                       <option value="Democratic Republic of the Congo (DRC)">
                         Democratic Republic of the Congo (Cross-Border Supply from Uganda)
                       </option>

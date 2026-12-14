@@ -40,8 +40,8 @@ export const TRANSLATIONS = {
       subtitle:
         'Our sole headquarters and technical center is located in Uganda, from which we coordinate nationwide delivery as well as reliable cross-border supply and export logistics to the Democratic Republic of the Congo and South Sudan.',
       ugandaTitle: 'Uganda',
-      ugandaRole: 'Main & Only Branch · Headquarters',
-      ugandaDesc: 'Our central operations, biomedical technical workshop, spare parts hub, and nationwide hospital & laboratory delivery base in Uganda.',
+      ugandaRole: 'Headquarters · Jinja City',
+      ugandaDesc: 'Our headquarters, biomedical technical workshop, spare-parts depot, and nationwide hospital & laboratory delivery center on Gabula Road, Jinja City.',
       drcTitle: 'Democratic Republic of the Congo',
       drcRole: 'Cross-Border Supply Destination',
       drcDesc: 'Direct export and institutional equipment supply from our Uganda headquarters to hospitals, clinics, and labs in Goma, Bukavu, Lubumbashi, and Kinshasa.',
@@ -216,8 +216,8 @@ export const TRANSLATIONS = {
       subtitle:
         'Tek şubemiz ve genel merkezimiz Uganda’dadır. Uganda genelinde teslimatın yanı sıra Demokratik Kongo Cumhuriyeti ve Güney Sudan’a sınır ötesi ihracat ve ekipman tedariği sağlıyoruz.',
       ugandaTitle: 'Uganda',
-      ugandaRole: 'Ana ve Tek Şube · Genel Merkez',
-      ugandaDesc: 'Tüm operasyonlarımızın, teknik atölyemizin, yedek parça depomuzun ve ülke içi teslimatlarımızın merkezi Uganda’dadır.',
+      ugandaRole: 'Genel Merkez · Jinja City',
+      ugandaDesc: 'Gabula Road, Jinja City’deki genel merkezimiz, teknik atölyemiz, yedek parça depomuz ve ülke çapında hastane ve laboratuvar teslimat üssümüz.',
       drcTitle: 'Demokratik Kongo Cumhuriyeti',
       drcRole: 'Sınır Ötesi Tedarik Bölgesi',
       drcDesc: 'Uganda merkezimizden Goma, Bukavu, Lubumbashi ve Kinşasa’daki hastane ve laboratuvarlara doğrudan ihracat ve ekipman tedariği.',
@@ -392,8 +392,8 @@ export const TRANSLATIONS = {
       subtitle:
         'Notre unique siège et centre technique est situé en Ouganda, d’où nous assurons la livraison nationale ainsi que l’exportation et l’approvisionnement transfrontalier vers la RDC et le Soudan du Sud.',
       ugandaTitle: 'Ouganda',
-      ugandaRole: 'Siège Principal & Unique Succursale',
-      ugandaDesc: 'Notre centre d’opérations, atelier technique biomédical, dépôt de pièces détachées et base de livraison nationale en Ouganda.',
+      ugandaRole: 'Siège Social · Jinja City',
+      ugandaDesc: 'Notre siège social, atelier technique biomédical, dépôt de pièces détachées et centre de livraison nationale situé sur Gabula Road, Jinja City.',
       drcTitle: 'République Démocratique du Congo',
       drcRole: 'Destination d’Approvisionnement Transfrontalier',
       drcDesc: 'Exportation directe et fourniture institutionnelle depuis notre siège en Ouganda vers les hôpitaux et laboratoires de Goma, Bukavu, Lubumbashi et Kinshasa.',

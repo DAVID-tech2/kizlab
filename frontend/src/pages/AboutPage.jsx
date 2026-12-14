@@ -35,7 +35,7 @@ export default function AboutPage() {
             desc: 'We curate instruments engineered for demanding hospital workloads, stable calibration, and long-term spare parts availability.',
           },
           {
-            image: '/editorial/lab-diagnostics.jpg',
+            image: '/hero/hero-5.jpg',
             title: 'Verified Regulatory Standards',
             desc: 'Equipment aligned with ISO 13485, CE Marking, EN 12469, and international biosafety benchmarks sourced directly through our Türkiye & European supply partners.',
           },
