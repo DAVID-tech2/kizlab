@@ -49,7 +49,7 @@ export default function AccountModal() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/60 backdrop-blur-sm">
-      <div className="relative w-full max-w-md rounded-3xl bg-white/95 backdrop-blur-xl shadow-glass-lg border border-navy/15 p-6 sm:p-8">
+      <div className="relative w-full max-w-md rounded-3xl bg-white/95 backdrop-blur-xl shadow-glass-lg border border-navy/15 p-6 sm:p-8 animate-modal-pop">
         <button
           type="button"
           onClick={() => setAuthModalOpen(false)}

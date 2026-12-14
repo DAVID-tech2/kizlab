@@ -19,12 +19,28 @@ import ContactPage from './pages/ContactPage';
 import AccountPage from './pages/AccountPage';
 import AdminPage from './pages/AdminPage';
 
-function ScrollToTop() {
+function AnimatedRoutes() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-  return null;
+
+  return (
+    <main key={pathname} className="flex-1 animate-page-enter">
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/catalogue" element={<CataloguePage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/regions" element={<RegionsPage />} />
+        <Route path="/blog" element={<BlogPage />} />
+        <Route path="/blog/:slug" element={<BlogPostPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/account" element={<AccountPage />} />
+        <Route path="/admin" element={<AdminPage />} />
+      </Routes>
+    </main>
+  );
 }
 
 export default function App() {
@@ -33,23 +49,9 @@ export default function App() {
       <AuthProvider>
         <QuoteProvider>
           <BrowserRouter>
-            <ScrollToTop />
-            <div className="min-h-screen flex flex-col bg-white text-navy">
+            <div className="min-h-screen flex flex-col bg-surface text-navy">
               <Navbar />
-              <main className="flex-1">
-                <Routes>
-                  <Route path="/" element={<HomePage />} />
-                  <Route path="/catalogue" element={<CataloguePage />} />
-                  <Route path="/services" element={<ServicesPage />} />
-                  <Route path="/regions" element={<RegionsPage />} />
-                  <Route path="/blog" element={<BlogPage />} />
-                  <Route path="/blog/:slug" element={<BlogPostPage />} />
-                  <Route path="/about" element={<AboutPage />} />
-                  <Route path="/contact" element={<ContactPage />} />
-                  <Route path="/account" element={<AccountPage />} />
-                  <Route path="/admin" element={<AdminPage />} />
-                </Routes>
-              </main>
+              <AnimatedRoutes />
               <Footer />
               <AccountModal />
               <QuoteDrawer />

@@ -1,5 +1,6 @@
 import { CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import Reveal from '../components/Reveal';
 
 export default function AboutPage() {
   const { dict } = useLanguage();
@@ -44,16 +45,18 @@ export default function AboutPage() {
             title: 'Local Engineering Ownership',
             desc: 'From our Jinja City, Uganda headquarters, our specialists support installation, operator training, calibration, and preventive maintenance.',
           },
-        ].map((item) => (
-          <div key={item.title} className="rounded-3xl bg-white border border-navy/10 shadow-glass overflow-hidden flex flex-col">
-            <div className="h-44 overflow-hidden bg-slate-100">
-              <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
+        ].map((item, i) => (
+          <Reveal key={item.title} variant="up" delay={i * 100}>
+            <div className="h-full rounded-3xl bg-white border border-navy/10 shadow-glass overflow-hidden flex flex-col hover:-translate-y-1 transition-transform duration-300">
+              <div className="h-44 overflow-hidden bg-slate-100">
+                <img src={item.image} alt={item.title} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              </div>
+              <div className="p-6 space-y-2.5 flex-1">
+                <h2 className="text-lg font-extrabold text-navy">{item.title}</h2>
+                <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+              </div>
             </div>
-            <div className="p-6 space-y-2.5 flex-1">
-              <h2 className="text-lg font-extrabold text-navy">{item.title}</h2>
-              <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
-            </div>
-          </div>
+          </Reveal>
         ))}
       </section>
 

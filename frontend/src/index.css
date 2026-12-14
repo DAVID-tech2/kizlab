@@ -101,3 +101,105 @@
 .animate-ai-beep {
   animation: kizlab-beep 2.1s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
+
+/* Executive page, modal, drawer & hero micro-animations */
+@keyframes kizlab-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kizlab-drawer-right {
+  0% {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes kizlab-modal-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes kizlab-dropdown {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes kizlab-ken-burns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.animate-page-enter {
+  animation: kizlab-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-title {
+  animation: kizlab-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-sub {
+  animation: kizlab-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.animate-hero-actions {
+  animation: kizlab-fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.animate-drawer-right {
+  animation: kizlab-drawer-right 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-pop {
+  animation: kizlab-modal-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-dropdown-in {
+  animation: kizlab-dropdown 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ken-burns {
+  animation: kizlab-ken-burns 6s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-ai-beep,
+  .animate-page-enter,
+  .animate-hero-title,
+  .animate-hero-sub,
+  .animate-hero-actions,
+  .animate-drawer-right,
+  .animate-modal-pop,
+  .animate-dropdown-in,
+  .animate-ken-burns {
+    animation: none !important;
+    transition: none !important;
+  }
+}

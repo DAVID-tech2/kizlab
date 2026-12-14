@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import Reveal from '../components/Reveal';
 
 const PILLARS = [
   {
@@ -58,23 +59,25 @@ export default function ServicesPage() {
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {PILLARS.map((p) => (
-            <div key={p.title} className="rounded-3xl bg-white border border-navy/10 shadow-glass overflow-hidden flex flex-col">
-              <div className="h-48 overflow-hidden bg-slate-100">
-                <img src={p.image} alt={p.title} className="w-full h-full object-cover" />
+          {PILLARS.map((p, i) => (
+            <Reveal key={p.title} variant={i % 2 === 0 ? 'left' : 'right'} delay={(i % 2) * 100}>
+              <div className="h-full rounded-3xl bg-white border border-navy/10 shadow-glass overflow-hidden flex flex-col hover:-translate-y-1 transition-transform duration-300">
+                <div className="h-48 overflow-hidden bg-slate-100">
+                  <img src={p.image} alt={p.title} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="p-7 space-y-4 flex-1">
+                  <h2 className="text-xl font-extrabold text-navy">{p.title}</h2>
+                  <ul className="space-y-2.5">
+                    {p.points.map((pt) => (
+                      <li key={pt} className="flex items-start gap-2.5 text-sm text-slate-700">
+                        <CheckCircle2 className="w-4 h-4 text-crimson shrink-0 mt-0.5" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-              <div className="p-7 space-y-4 flex-1">
-                <h2 className="text-xl font-extrabold text-navy">{p.title}</h2>
-                <ul className="space-y-2.5">
-                  {p.points.map((pt) => (
-                    <li key={pt} className="flex items-start gap-2.5 text-sm text-slate-700">
-                      <CheckCircle2 className="w-4 h-4 text-crimson shrink-0 mt-0.5" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+            </Reveal>
           ))}
         </div>
 

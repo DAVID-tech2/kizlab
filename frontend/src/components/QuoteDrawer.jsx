@@ -58,7 +58,7 @@ export default function QuoteDrawer() {
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-navy/60 backdrop-blur-sm">
-      <div className="w-full max-w-lg h-full bg-white shadow-glass-lg flex flex-col border-l border-navy/15">
+      <div className="w-full max-w-lg h-full bg-white shadow-glass-lg flex flex-col border-l border-navy/15 animate-drawer-right">
         {/* Header */}
         <div className="px-6 py-5 border-b border-navy/10 flex items-center justify-between bg-surface">
           <div className="flex items-center gap-2.5">

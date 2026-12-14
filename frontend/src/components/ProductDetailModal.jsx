@@ -25,7 +25,7 @@ export default function ProductDetailModal({ product, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/60 backdrop-blur-sm">
-      <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white shadow-glass-lg border border-navy/15">
+      <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white shadow-glass-lg border border-navy/15 animate-modal-pop">
         <button
           type="button"
           onClick={onClose}

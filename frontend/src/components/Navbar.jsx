@@ -135,7 +135,7 @@ export default function Navbar() {
               </button>
 
               {megaOpen && (
-                <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[780px] max-w-[92vw] z-50">
+                <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[780px] max-w-[92vw] z-50 animate-dropdown-in">
                   <div className="rounded-2xl bg-white/98 backdrop-blur-xl shadow-glass-lg border border-navy/10 overflow-hidden grid grid-cols-12 h-[440px]">
                     {/* Left Column: All Categories */}
                     <div className="col-span-5 border-r border-navy/10 bg-surface overflow-y-auto p-2 space-y-0.5">
@@ -278,7 +278,7 @@ export default function Navbar() {
                   <div className="fixed inset-0 z-40" onClick={() => setLangMenuOpen(false)} />
                   <div
                     role="listbox"
-                    className="absolute right-0 mt-2 w-40 rounded-2xl bg-white/95 backdrop-blur-xl shadow-glass-lg border border-navy/10 p-1.5 z-50 space-y-0.5"
+                    className="absolute right-0 mt-2 w-40 rounded-2xl bg-white/95 backdrop-blur-xl shadow-glass-lg border border-navy/10 p-1.5 z-50 space-y-0.5 animate-dropdown-in"
                   >
                     {LANGS.map((l) => {
                       const active = language === l.code;
@@ -425,7 +425,7 @@ export default function Navbar() {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-navy/10 bg-white/98 backdrop-blur-xl px-4 py-4 space-y-1.5 shadow-glass-lg max-h-[82vh] overflow-y-auto">
+        <div className="lg:hidden border-t border-navy/10 bg-white/98 backdrop-blur-xl px-4 py-4 space-y-1.5 shadow-glass-lg max-h-[82vh] overflow-y-auto animate-dropdown-in">
           <NavLink
             to="/"
             end

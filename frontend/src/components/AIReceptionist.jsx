@@ -182,7 +182,7 @@ export default function AIReceptionist() {
               role="button"
               tabIndex={0}
               onKeyDown={(e) => e.key === 'Enter' && setOpen(true)}
-              className="max-w-[235px] sm:max-w-[265px] rounded-2xl bg-white/95 backdrop-blur-xl shadow-glass-lg border border-navy/15 px-3.5 py-2.5 cursor-pointer hover:border-crimson transition-all"
+              className="max-w-[235px] sm:max-w-[265px] rounded-2xl bg-white/95 backdrop-blur-xl shadow-glass-lg border border-navy/15 px-3.5 py-2.5 cursor-pointer hover:border-crimson transition-all animate-modal-pop"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-1.5">
@@ -220,7 +220,7 @@ export default function AIReceptionist() {
 
       {/* Glassmorphic Live Support Drawer */}
       {open && (
-        <div className="fixed bottom-24 right-4 sm:right-5 z-50 w-[calc(100vw-2rem)] sm:w-[400px] h-[530px] max-h-[75vh] rounded-3xl bg-white/95 backdrop-blur-xl shadow-glass-lg border border-navy/15 flex flex-col overflow-hidden">
+        <div className="fixed bottom-24 right-4 sm:right-5 z-50 w-[calc(100vw-2rem)] sm:w-[400px] h-[530px] max-h-[75vh] rounded-3xl bg-white/95 backdrop-blur-xl shadow-glass-lg border border-navy/15 flex flex-col overflow-hidden animate-modal-pop">
           {/* Header */}
           <div className="px-5 py-4 bg-navy text-white flex items-center justify-between">
             <div className="flex items-center gap-3">

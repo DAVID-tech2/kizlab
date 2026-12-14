@@ -22,6 +22,7 @@ import { BLOG_POSTS } from '../data/blogs';
 import ProductCard from '../components/ProductCard';
 import ProductDetailModal from '../components/ProductDetailModal';
 import { CountryFlag } from '../components/CountryFlag';
+import Reveal from '../components/Reveal';
 
 const HERO_SLIDES = [
   {
@@ -259,7 +260,7 @@ export default function HomePage() {
               src={slide.image}
               alt={slide.caption}
               className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
-                idx === heroIndex ? 'opacity-100' : 'opacity-0'
+                idx === heroIndex ? 'opacity-100 animate-ken-burns' : 'opacity-0'
               }`}
             />
           ))}
@@ -269,18 +270,18 @@ export default function HomePage() {
 
         <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
           <div className="max-w-xl space-y-5">
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.1] text-white drop-shadow-[0_2px_10px_rgba(15,23,42,0.55)]">
+            <h1 className="animate-hero-title text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.1] text-white drop-shadow-[0_2px_10px_rgba(15,23,42,0.55)]">
               {dict.hero.title}
             </h1>
 
-            <p className="text-sm sm:text-base lg:text-lg text-white/95 leading-relaxed drop-shadow-[0_1px_6px_rgba(15,23,42,0.6)]">
+            <p className="animate-hero-sub text-sm sm:text-base lg:text-lg text-white/95 leading-relaxed drop-shadow-[0_1px_6px_rgba(15,23,42,0.6)]">
               {dict.hero.subtitle}
             </p>
 
             {/* Glassmorphic Live Search Bar */}
             <form
               onSubmit={handleHeroSearch}
-              className="flex flex-col sm:flex-row gap-2 p-2 rounded-2xl bg-white/95 backdrop-blur-md shadow-glass-lg border border-white/40 max-w-xl"
+              className="animate-hero-actions flex flex-col sm:flex-row gap-2 p-2 rounded-2xl bg-white/95 backdrop-blur-md shadow-glass-lg border border-white/40 max-w-xl"
             >
               <div className="relative flex-1">
                 <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-3.5" />
@@ -368,22 +369,23 @@ export default function HomePage() {
             { val: '50+', label: 'Specialized Equipment Categories', accent: false },
             { val: '100%', label: 'CE & ISO 13485 Aligned Supply', accent: false },
             { val: '24/7', label: 'Biomedical Technical Support', accent: true },
-          ].map((m) => (
-            <div
-              key={m.label}
-              className={`rounded-2xl p-5 sm:p-6 shadow-glass border ${
-                m.accent
-                  ? 'bg-navy text-white border-navy'
-                  : 'bg-white text-navy border-navy/10'
-              }`}
-            >
-              <div className={`text-2xl sm:text-3xl font-extrabold ${m.accent ? 'text-coral' : 'text-navy'}`}>
-                {m.val}
+          ].map((m, i) => (
+            <Reveal key={m.label} variant="up" delay={i * 80}>
+              <div
+                className={`h-full rounded-2xl p-5 sm:p-6 shadow-glass border hover:-translate-y-1 transition-transform duration-300 ${
+                  m.accent
+                    ? 'bg-navy text-white border-navy'
+                    : 'bg-white text-navy border-navy/10'
+                }`}
+              >
+                <div className={`text-2xl sm:text-3xl font-extrabold ${m.accent ? 'text-coral' : 'text-navy'}`}>
+                  {m.val}
+                </div>
+                <div className={`text-xs font-semibold mt-1.5 ${m.accent ? 'text-slate-300' : 'text-slate-600'}`}>
+                  {m.label}
+                </div>
               </div>
-              <div className={`text-xs font-semibold mt-1.5 ${m.accent ? 'text-slate-300' : 'text-slate-600'}`}>
-                {m.label}
-              </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -437,8 +439,10 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-            {featured.map((p) => (
-              <ProductCard key={p.docId} product={p} onSelect={setSelectedProduct} />
+            {featured.map((p, idx) => (
+              <Reveal key={p.docId} variant="up" delay={(idx % 4) * 75}>
+                <ProductCard product={p} onSelect={setSelectedProduct} />
+              </Reveal>
             ))}
           </div>
         </div>
@@ -449,7 +453,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Slate Navy Card — Netumed Türkiye Alliance */}
-            <div className="lg:col-span-5">
+            <Reveal variant="left" className="lg:col-span-5">
               <div className="rounded-3xl bg-navy text-white overflow-hidden shadow-glass-lg border border-navy/20">
                 <div className="h-44 overflow-hidden relative">
                   <img
@@ -491,10 +495,10 @@ export default function HomePage() {
                   </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* Right Editorial Copy */}
-            <div className="lg:col-span-7 space-y-5">
+            <Reveal variant="right" delay={120} className="lg:col-span-7 space-y-5">
               <h2 className="text-2xl sm:text-4xl font-extrabold text-navy leading-tight">
                 Global Alliance &amp; <span className="text-crimson">Clinical Capacity</span>
               </h2>
@@ -507,7 +511,7 @@ export default function HomePage() {
               <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
                 Our shared mission is local empowerment: investing in Ugandan and regional biomedical teams so clinicians and technologists can install, calibrate, and maintain life-saving equipment with maximum uptime.
               </p>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -515,6 +519,7 @@ export default function HomePage() {
       {/* 5B. MESSAGE FROM THE CEO — MR. KIZZA ISMA KINYIRI */}
       <section className="py-16 bg-surface border-b border-navy/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal variant="scale">
           <div className="rounded-3xl bg-white border border-navy/10 shadow-glass overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
             {/* CEO Portrait */}
             <div className="lg:col-span-5 relative h-[380px] sm:h-[440px] lg:h-full min-h-[380px] bg-navy">
@@ -566,6 +571,7 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
 
@@ -749,26 +755,25 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {TESTIMONIALS.map((t) => (
-              <div
-                key={t.author}
-                className="rounded-2xl bg-white border border-navy/10 shadow-glass p-6 sm:p-7 flex flex-col justify-between space-y-5"
-              >
-                <div className="space-y-3">
-                  <Quote className="w-7 h-7 text-coral" />
-                  <p className="text-sm text-slate-700 leading-relaxed">“{t.quote}”</p>
-                </div>
-                <div className="pt-4 border-t border-navy/10 flex items-center justify-between gap-2">
-                  <div>
-                    <p className="text-sm font-extrabold text-navy">{t.author}</p>
-                    <p className="text-xs text-slate-500">{t.role}</p>
+            {TESTIMONIALS.map((t, i) => (
+              <Reveal key={t.author} variant="up" delay={i * 100}>
+                <div className="h-full rounded-2xl bg-white border border-navy/10 shadow-glass p-6 sm:p-7 flex flex-col justify-between space-y-5 hover:-translate-y-1 transition-transform duration-300">
+                  <div className="space-y-3">
+                    <Quote className="w-7 h-7 text-coral" />
+                    <p className="text-sm text-slate-700 leading-relaxed">“{t.quote}”</p>
                   </div>
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface border border-navy/10 text-[11px] font-bold text-navy shrink-0">
-                    <CountryFlag code={t.flag} className="w-4 h-3 rounded-[2px]" />
-                    <span>{t.country}</span>
+                  <div className="pt-4 border-t border-navy/10 flex items-center justify-between gap-2">
+                    <div>
+                      <p className="text-sm font-extrabold text-navy">{t.author}</p>
+                      <p className="text-xs text-slate-500">{t.role}</p>
+                    </div>
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface border border-navy/10 text-[11px] font-bold text-navy shrink-0">
+                      <CountryFlag code={t.flag} className="w-4 h-3 rounded-[2px]" />
+                      <span>{t.country}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -795,42 +800,41 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {BLOG_POSTS.slice(0, 3).map((post) => (
-              <article
-                key={post.slug}
-                className="group rounded-2xl bg-surface border border-navy/10 overflow-hidden flex flex-col hover:shadow-glass-lg transition-all"
-              >
-                <Link to={`/blog/${post.slug}`} className="block h-48 overflow-hidden bg-slate-200">
-                  <img
-                    src={post.image}
-                    alt={post.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </Link>
-                <div className="p-5 flex-1 flex flex-col bg-white">
-                  <div className="flex items-center justify-between text-[11px] text-slate-500 mb-2">
-                    <span className="font-bold text-crimson">{post.category}</span>
-                    <span className="inline-flex items-center gap-1">
-                      <Calendar className="w-3 h-3" /> {post.date}
-                    </span>
+            {BLOG_POSTS.slice(0, 3).map((post, i) => (
+              <Reveal key={post.slug} variant="up" delay={i * 100}>
+                <article className="h-full group rounded-2xl bg-surface border border-navy/10 overflow-hidden flex flex-col hover:shadow-glass-lg hover:-translate-y-1 transition-all duration-300">
+                  <Link to={`/blog/${post.slug}`} className="block h-48 overflow-hidden bg-slate-200">
+                    <img
+                      src={post.image}
+                      alt={post.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </Link>
+                  <div className="p-5 flex-1 flex flex-col bg-white">
+                    <div className="flex items-center justify-between text-[11px] text-slate-500 mb-2">
+                      <span className="font-bold text-crimson">{post.category}</span>
+                      <span className="inline-flex items-center gap-1">
+                        <Calendar className="w-3 h-3" /> {post.date}
+                      </span>
+                    </div>
+                    <Link to={`/blog/${post.slug}`}>
+                      <h3 className="text-base font-extrabold text-navy group-hover:text-crimson transition-colors leading-snug line-clamp-2">
+                        {post.title}
+                      </h3>
+                    </Link>
+                    <p className="mt-2 text-xs text-slate-600 leading-relaxed line-clamp-3 flex-1">
+                      {post.excerpt}
+                    </p>
+                    <Link
+                      to={`/blog/${post.slug}`}
+                      className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-navy hover:text-crimson"
+                    >
+                      Read Article <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
                   </div>
-                  <Link to={`/blog/${post.slug}`}>
-                    <h3 className="text-base font-extrabold text-navy group-hover:text-crimson transition-colors leading-snug line-clamp-2">
-                      {post.title}
-                    </h3>
-                  </Link>
-                  <p className="mt-2 text-xs text-slate-600 leading-relaxed line-clamp-3 flex-1">
-                    {post.excerpt}
-                  </p>
-                  <Link
-                    to={`/blog/${post.slug}`}
-                    className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-navy hover:text-crimson"
-                  >
-                    Read Article <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </article>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
