@@ -178,7 +178,7 @@ export default function AIReceptionist() {
 
       for (let attempt = 1; attempt <= 2; attempt++) {
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 16000);
+        const timeout = setTimeout(() => controller.abort(), 30000);
         try {
           res = await fetch(`${API_BASE_URL}/api/chat`, {
             method: 'POST',

@@ -8,34 +8,37 @@ export function clearCatalogCache() {
 }
 
 /**
- * Loads KIZLAB products & categories from Firestore first.
- * If Firestore is empty or unreachable, falls back gracefully to `/kizlab-catalog.json`.
+ * Loads KIZLAB products & categories from the fast CDN snapshot (`/kizlab-catalog.json`)
+ * by default (zero Firestore read quota burn, instant load!).
+ * When `forceRefresh` is true (e.g. inside the Admin Panel), reads live from Firestore.
  */
 export async function loadCatalog({ forceRefresh = false } = {}) {
   if (catalogPromise && !forceRefresh) return catalogPromise;
 
   catalogPromise = (async () => {
-    try {
-      const [prodSnap, catSnap] = await Promise.all([
-        getDocs(query(collection(db, 'products'), where('isActive', '==', true))),
-        getDocs(collection(db, 'categories')),
-      ]);
+    if (forceRefresh) {
+      try {
+        const [prodSnap, catSnap] = await Promise.all([
+          getDocs(query(collection(db, 'products'), where('isActive', '==', true))),
+          getDocs(collection(db, 'categories')),
+        ]);
 
-      if (!prodSnap.empty) {
-        const products = prodSnap.docs
-          .map((d) => ({ docId: d.id, ...d.data() }))
-          .sort((a, b) => (a.sortOrder ?? 9999) - (b.sortOrder ?? 9999));
+        if (!prodSnap.empty) {
+          const products = prodSnap.docs
+            .map((d) => ({ docId: d.id, ...d.data() }))
+            .sort((a, b) => (a.sortOrder ?? 9999) - (b.sortOrder ?? 9999));
 
-        const categories = catSnap.empty
-          ? deriveCategories(products)
-          : catSnap.docs
-              .map((d) => ({ slug: d.id, ...d.data() }))
-              .sort((a, b) => (b.productCount || 0) - (a.productCount || 0));
+          const categories = catSnap.empty
+            ? deriveCategories(products)
+            : catSnap.docs
+                .map((d) => ({ slug: d.id, ...d.data() }))
+                .sort((a, b) => (b.productCount || 0) - (a.productCount || 0));
 
-        return { products, categories, source: 'firestore' };
+          return { products, categories, source: 'firestore' };
+        }
+      } catch (err) {
+        console.info('[KIZLAB Catalog] Admin Firestore refresh fallback:', err.message);
       }
-    } catch (err) {
-      console.info('[KIZLAB Catalog] Falling back to static catalog snapshot:', err.message);
     }
 
     const res = await fetch('/kizlab-catalog.json');
