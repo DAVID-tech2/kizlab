@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import { initFirebaseAdmin } from './config/firebase.js';
+import { warmRagCache } from './services/rag.service.js';
 import healthRoutes from './routes/health.routes.js';
 import chatRoutes from './routes/chat.routes.js';
 import imagekitRoutes from './routes/imagekit.routes.js';
@@ -63,4 +64,5 @@ app.use((err, _req, res, _next) => {
 
 app.listen(PORT, () => {
   console.log(`[KIZLAB API] Listening on http://localhost:${PORT}`);
+  warmRagCache();
 });

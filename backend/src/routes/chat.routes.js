@@ -32,12 +32,14 @@ router.post('/', chatLimiter, async (req, res) => {
           .slice(-6)
       : [];
 
-    const { contextText, matchedProducts } = await retrieveRagContext(trimmed);
+    const { contextText, matchedProducts, kbEntries } = await retrieveRagContext(trimmed);
     const messages = [...safeHistory, { role: 'user', content: trimmed }];
     const result = await generateAssistantReply({
       messages,
       language: lang,
       ragContext: contextText,
+      matchedProducts,
+      kbEntries,
     });
 
     return res.json({

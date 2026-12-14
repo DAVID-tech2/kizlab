@@ -3,6 +3,76 @@ import { Headphones, Loader2, Send, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { API_BASE_URL } from '../lib/firebase';
 import { CONTACT_INFO } from '../lib/disciplines';
+import { loadCatalog } from '../lib/catalog';
+
+async function buildLocalSmartReply(queryText, language = 'en') {
+  const q = String(queryText || '').toLowerCase();
+  const tokens = q.replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).filter((w) => w.length >= 3);
+  const { products } = await loadCatalog().catch(() => ({ products: [] }));
+
+  const matched = products
+    .map((p) => {
+      const hay = `${p.name} ${p.model || ''} ${p.category || ''} ${p.disciplineLabel || ''} ${p.summary || ''}`.toLowerCase();
+      let score = 0;
+      for (const tok of tokens) {
+        if (hay.includes(tok)) score += tok.length >= 4 ? 3 : 1;
+      }
+      return { p, score };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4)
+    .map((x) => x.p);
+
+  if (matched.length > 0) {
+    const list = matched
+      .map((p) => `• ${p.name}${p.model ? ` (Model: ${p.model})` : ''} — ${p.category}`)
+      .join('\n');
+    const intro =
+      language === 'tr'
+        ? 'KIZLAB kataloğumuzda talebinizle eşleşen sistemler:'
+        : language === 'fr'
+        ? 'Voici les équipements KIZLAB correspondant à votre recherche :'
+        : 'Here are matching systems from our KIZLAB catalog:';
+    const outro =
+      language === 'tr'
+        ? `Resmi kurumsal teklif ve teknik doküman için ${CONTACT_INFO.phoneDisplay}, WhatsApp (${CONTACT_INFO.whatsappDisplay}) veya ${CONTACT_INFO.email} üzerinden bize ulaşabilirsiniz.`
+        : language === 'fr'
+        ? `Pour un devis officiel ou une fiche technique, contactez-nous au ${CONTACT_INFO.phoneDisplay}, WhatsApp (${CONTACT_INFO.whatsappDisplay}) ou ${CONTACT_INFO.email}.`
+        : `For tailored institutional pricing, datasheets, or delivery, use our Request Quote button or reach us at ${CONTACT_INFO.phoneDisplay}, WhatsApp (${CONTACT_INFO.whatsappDisplay}), or ${CONTACT_INFO.email}.`;
+
+    return {
+      reply: `${intro}\n\n${list}\n\n${outro}`,
+      matchedProducts: matched.map((p) => ({ id: p.docId, name: p.name, model: p.model, category: p.category })),
+    };
+  }
+
+  if (q.includes('locat') || q.includes('where') || q.includes('address') || q.includes('jinja') || q.includes('branch')) {
+    return {
+      reply: `KIZLAB’s headquarters is located on Gabula Road, Jinja City, Uganda. From Jinja City, we deliver nationwide across Uganda and coordinate cross-border institutional supply to the Democratic Republic of the Congo (DRC) and South Sudan.\n\n• Phone: ${CONTACT_INFO.phoneDisplay}\n• WhatsApp: ${CONTACT_INFO.whatsappDisplay}\n• Email: ${CONTACT_INFO.email}`,
+      matchedProducts: [],
+    };
+  }
+
+  if (q.includes('drc') || q.includes('congo') || q.includes('south sudan') || q.includes('deliver') || q.includes('ship')) {
+    return {
+      reply: `Yes! From our headquarters on Gabula Road, Jinja City, Uganda, KIZLAB delivers nationwide across Uganda and coordinates direct cross-border institutional supply and export logistics to the Democratic Republic of the Congo (Goma, Bukavu, Lubumbashi, Kinshasa) and South Sudan (Juba and regional health facilities).\n\nReach our team at ${CONTACT_INFO.phoneDisplay}, WhatsApp ${CONTACT_INFO.whatsappDisplay}, or ${CONTACT_INFO.email} for a tailored quotation.`,
+      matchedProducts: [],
+    };
+  }
+
+  if (q.includes('ceo') || q.includes('founder') || q.includes('kizza') || q.includes('who')) {
+    return {
+      reply: `KIZLAB was founded in 2026 in Uganda by Chief Executive Officer Mr. Kizza Isma Kinyiri. Headquartered on Gabula Road, Jinja City, Uganda, KIZLAB partners directly with Netumed (Türkiye) to bring European CE and ISO 13485 certified biomedical equipment, laboratory solutions, and technical lifecycle support to Uganda, DRC, and South Sudan.`,
+      matchedProducts: [],
+    };
+  }
+
+  return {
+    reply: `KIZLAB supplies over 2,000 certified medical and laboratory systems (biosafety cabinets, autoclaves, PCR analyzers, centrifuges, microscopes, cold-chain freezers, and clinical diagnostics) from our headquarters on Gabula Road, Jinja City, Uganda, with delivery across Uganda, DRC, and South Sudan.\n\nAsk me about any specific equipment category or contact our team directly:\n• Phone: ${CONTACT_INFO.phoneDisplay}\n• WhatsApp: ${CONTACT_INFO.whatsappDisplay}\n• Email: ${CONTACT_INFO.email}`,
+    matchedProducts: [],
+  };
+}
 
 function OfficialWhatsAppIcon({ className = 'w-7 h-7' }) {
   return (
@@ -106,9 +176,9 @@ export default function AIReceptionist() {
       let data = null;
       let lastErr = null;
 
-      for (let attempt = 1; attempt <= 3; attempt++) {
+      for (let attempt = 1; attempt <= 2; attempt++) {
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 45000);
+        const timeout = setTimeout(() => controller.abort(), 16000);
         try {
           res = await fetch(`${API_BASE_URL}/api/chat`, {
             method: 'POST',
@@ -122,19 +192,30 @@ export default function AIReceptionist() {
           });
           clearTimeout(timeout);
           data = await res.json();
-          if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+          if (!res.ok || !data?.reply) throw new Error(data?.error || `HTTP ${res.status}`);
           lastErr = null;
           break;
         } catch (err) {
           clearTimeout(timeout);
           lastErr = err;
-          if (attempt < 3) {
-            await new Promise((r) => setTimeout(r, attempt * 2000));
+          if (attempt < 2) {
+            await new Promise((r) => setTimeout(r, 1200));
           }
         }
       }
 
-      if (lastErr) throw lastErr;
+      if (lastErr) {
+        const localFallback = await buildLocalSmartReply(trimmed, language);
+        setMessages((prev) => [
+          ...prev,
+          {
+            role: 'assistant',
+            content: localFallback.reply,
+            matchedProducts: localFallback.matchedProducts,
+          },
+        ]);
+        return;
+      }
 
       setMessages((prev) => [
         ...prev,
@@ -144,13 +225,14 @@ export default function AIReceptionist() {
           matchedProducts: data.matchedProducts || [],
         },
       ]);
-    } catch (err) {
-      console.error('[KIZLAB Support]', err);
+    } catch {
+      const localFallback = await buildLocalSmartReply(trimmed, language);
       setMessages((prev) => [
         ...prev,
         {
           role: 'assistant',
-          content: `Please try sending your message again, or reach KIZLAB directly at ${CONTACT_INFO.phoneDisplay}, WhatsApp ${CONTACT_INFO.whatsappDisplay}, or ${CONTACT_INFO.email}.`,
+          content: localFallback.reply,
+          matchedProducts: localFallback.matchedProducts,
         },
       ]);
     } finally {
