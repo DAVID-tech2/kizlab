@@ -222,18 +222,7 @@ export default function AIReceptionist() {
         }
       }
 
-      if (lastErr) {
-        const localFallback = await buildLocalSmartReply(trimmed, language);
-        setMessages((prev) => [
-          ...prev,
-          {
-            role: 'assistant',
-            content: localFallback.reply,
-            matchedProducts: localFallback.matchedProducts,
-          },
-        ]);
-        return;
-      }
+      if (lastErr) throw lastErr;
 
       setMessages((prev) => [
         ...prev,
@@ -244,13 +233,11 @@ export default function AIReceptionist() {
         },
       ]);
     } catch {
-      const localFallback = await buildLocalSmartReply(trimmed, language);
       setMessages((prev) => [
         ...prev,
         {
           role: 'assistant',
-          content: localFallback.reply,
-          matchedProducts: localFallback.matchedProducts,
+          content: `I’m having trouble connecting to the AI server over your current network. Please check your internet connection and tap send again—or reach our team directly on WhatsApp (${CONTACT_INFO.whatsappDisplay}) or ${CONTACT_INFO.phoneDisplay}.`,
         },
       ]);
     } finally {

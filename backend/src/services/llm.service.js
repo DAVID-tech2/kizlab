@@ -63,6 +63,52 @@ async function callGemini(systemPrompt, messages, timeoutMs = 10000) {
   }
 }
 
+function cleanConversationalReply(raw) {
+  const lines = String(raw || '').split('\n');
+  const out = [];
+  let tableHeaders = null;
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    // Skip horizontal rules
+    if (/^[-*_]{3,}$/.test(trimmed)) continue;
+
+    // Detect Markdown table rows (`| a | b | c |`)
+    if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
+      const cells = trimmed
+        .slice(1, -1)
+        .split('|')
+        .map((c) => c.trim());
+
+      // Separator row (`|---|---|`)
+      if (cells.every((c) => /^:?-+:?$/.test(c))) continue;
+
+      if (!tableHeaders) {
+        tableHeaders = cells.map((h) => h.replace(/\*\*/g, ''));
+      } else {
+        const title = cells[0] || '';
+        const details = cells
+          .slice(1)
+          .map((val, i) => {
+            if (!val) return '';
+            const hdr = tableHeaders[i + 1];
+            return hdr ? `${hdr}: ${val}` : val;
+          })
+          .filter(Boolean)
+          .join(' — ');
+        out.push(`• ${title}${details ? ` — ${details}` : ''}`);
+      }
+      continue;
+    }
+
+    tableHeaders = null;
+    // Strip markdown heading hashes (`### Heading`)
+    out.push(line.replace(/^#{1,6}\s+/, ''));
+  }
+
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
 async function callGroqModel(model, systemPrompt, messages, timeoutMs = 18000) {
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) throw new Error('GROQ_NOT_CONFIGURED');
@@ -100,9 +146,9 @@ async function callGroqModel(model, systemPrompt, messages, timeoutMs = 18000) {
     }
 
     const data = await res.json();
-    const reply = data?.choices?.[0]?.message?.content?.trim();
-    if (!reply) throw new Error(`Groq(${model}) returned empty response`);
-    return { reply, provider: 'groq', model };
+    const rawReply = data?.choices?.[0]?.message?.content?.trim();
+    if (!rawReply) throw new Error(`Groq(${model}) returned empty response`);
+    return { reply: cleanConversationalReply(rawReply), provider: 'groq', model };
   } finally {
     clearTimeout(timer);
   }
