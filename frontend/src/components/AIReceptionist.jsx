@@ -1,43 +1,62 @@
 import { useEffect, useRef, useState } from 'react';
-import { Loader2, MessageCircle, Send, X } from 'lucide-react';
+import { Headphones, Loader2, Send, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { API_BASE_URL } from '../lib/firebase';
 import { CONTACT_INFO } from '../lib/disciplines';
 
-function KizlabAiOrbIcon({ className = 'w-7 h-7' }) {
+function OfficialWhatsAppIcon({ className = 'w-7 h-7' }) {
   return (
-    <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
-      {/* Outer sleek orbit ring */}
-      <circle cx="20" cy="20" r="15.5" stroke="currentColor" strokeOpacity="0.32" strokeWidth="1.5" strokeDasharray="4 3" />
-      {/* Chat / assistant silhouette halo */}
-      <path
-        d="M20 7.5C12.82 7.5 7 12.65 7 19C7 22.05 8.35 24.82 10.55 26.86L9.4 31.6L14.45 29.75C16.17 30.24 18.04 30.5 20 30.5C27.18 30.5 33 25.35 33 19C33 12.65 27.18 7.5 20 7.5Z"
-        fill="currentColor"
-        fillOpacity="0.16"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      {/* Crisp 4-point AI star core */}
-      <path
-        d="M20 12.2L21.65 17.35L26.8 19L21.65 20.65L20 25.8L18.35 20.65L13.2 19L18.35 17.35L20 12.2Z"
-        fill="currentColor"
-      />
-      {/* Secondary micro-spark */}
-      <circle cx="26.5" cy="13.2" r="1.5" fill="#FDA4AF" />
+    <svg viewBox="0 0 32 32" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M16.002 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.356.615 4.653 1.784 6.678L2.55 29.45l6.942-1.82A13.27 13.27 0 0 0 16.002 29.333C23.362 29.333 29.333 23.36 29.333 16S23.362 2.667 16.002 2.667zm0 24.444a11.08 11.08 0 0 1-5.647-1.547l-.405-.24-4.12 1.08 1.1-4.017-.264-.42A11.073 11.073 0 0 1 4.89 16c0-6.127 4.985-11.111 11.112-11.111 6.126 0 11.11 4.984 11.11 11.111 0 6.127-4.984 11.111-11.11 11.111zm6.094-8.322c-.334-.167-1.976-.975-2.282-1.087-.306-.11-.529-.167-.751.167-.223.334-.863 1.087-1.058 1.31-.195.222-.39.25-.724.083-.334-.167-1.41-.52-2.686-1.658-.993-.885-1.663-1.978-1.858-2.312-.195-.334-.021-.514.146-.68.15-.15.334-.39.501-.585.167-.195.223-.334.334-.557.111-.223.056-.418-.028-.585-.083-.167-.751-1.81-1.03-2.478-.271-.651-.547-.563-.751-.573-.194-.01-.417-.012-.64-.012s-.585.084-.891.418c-.306.334-1.17 1.142-1.17 2.785s1.198 3.23 1.365 3.453c.167.223 2.357 3.599 5.71 5.046.798.344 1.421.55 1.907.704.801.255 1.53.219 2.106.133.642-.096 1.976-.808 2.254-1.588.278-.78.278-1.448.195-1.588-.083-.139-.306-.222-.64-.39z" />
     </svg>
   );
 }
 
+const SUPPORT_COPY = {
+  en: {
+    title: 'KIZLAB Support Desk',
+    status: 'Online · Ready to help',
+    calloutTitle: 'Live Support Online',
+    calloutBody: 'Hi! We are live and ready to help you with equipment, quotes, or delivery.',
+    typing: 'Support team is typing...',
+  },
+  tr: {
+    title: 'KIZLAB Destek Hattı',
+    status: 'Çevrimiçi · Yardıma hazır',
+    calloutTitle: 'Canlı Destek Çevrimiçi',
+    calloutBody: 'Merhaba! Ekipman, teklif veya teslimat konusunda size yardımcı olmaya hazırız.',
+    typing: 'Destek ekibi yazıyor...',
+  },
+  fr: {
+    title: 'Support Client KIZLAB',
+    status: 'En ligne · Prêt à vous aider',
+    calloutTitle: 'Support en Ligne',
+    calloutBody: 'Bonjour ! Nous sommes en ligne et prêts à vous aider pour vos équipements ou devis.',
+    typing: 'Le support est en train d’écrire...',
+  },
+};
+
 export default function AIReceptionist() {
   const { language, dict } = useLanguage();
   const [open, setOpen] = useState(false);
+  const [showCallout, setShowCallout] = useState(false);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState([{ role: 'assistant', content: dict.ai.welcome }]);
   const endRef = useRef(null);
 
-  // Silently wake up Render backend on page load & keep warm while browsing
+  const copy = SUPPORT_COPY[language] || SUPPORT_COPY.en;
+
+  // Show a warm live-support greeting bubble shortly after visiting the site
+  useEffect(() => {
+    if (sessionStorage.getItem('kizlab_support_callout_dismissed')) return;
+    const t = setTimeout(() => {
+      setShowCallout(true);
+    }, 2200);
+    return () => clearTimeout(t);
+  }, []);
+
+  // Silently keep backend warm while browsing
   useEffect(() => {
     const ping = () => {
       fetch(`${API_BASE_URL}/api/health`, { method: 'GET' }).catch(() => {});
@@ -49,6 +68,7 @@ export default function AIReceptionist() {
 
   useEffect(() => {
     if (open) {
+      setShowCallout(false);
       fetch(`${API_BASE_URL}/api/health`, { method: 'GET' }).catch(() => {});
     }
   }, [open]);
@@ -65,6 +85,12 @@ export default function AIReceptionist() {
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, loading, open]);
+
+  function dismissCallout(e) {
+    e?.stopPropagation();
+    setShowCallout(false);
+    sessionStorage.setItem('kizlab_support_callout_dismissed', '1');
+  }
 
   async function sendMessage(text) {
     const trimmed = String(text || '').trim();
@@ -119,7 +145,7 @@ export default function AIReceptionist() {
         },
       ]);
     } catch (err) {
-      console.error('[KIZLAB AI Receptionist]', err);
+      console.error('[KIZLAB Support]', err);
       setMessages((prev) => [
         ...prev,
         {
@@ -135,55 +161,76 @@ export default function AIReceptionist() {
   return (
     <>
       {/* Circular Floating Action Buttons (Bottom Right) */}
-      <div className="fixed bottom-5 right-4 sm:right-5 z-40 flex flex-col items-center gap-3.5">
-        {/* Circular WhatsApp Button (WhatsApp Green) */}
+      <div className="fixed bottom-5 right-4 sm:right-5 z-40 flex flex-col items-end gap-3.5">
+        {/* Official Green WhatsApp Circle Button */}
         <a
           href={CONTACT_INFO.whatsappHref}
           target="_blank"
           rel="noreferrer"
           aria-label="WhatsApp KIZLAB"
           title={`WhatsApp: ${CONTACT_INFO.whatsappDisplay}`}
-          className="w-[54px] h-[54px] rounded-full bg-[#25D366] hover:bg-[#1EBE57] text-white flex items-center justify-center shadow-glass-lg border-2 border-white transition-all hover:scale-105"
+          className="w-[56px] h-[56px] rounded-full bg-[#25D366] hover:bg-[#1EBE57] text-white flex items-center justify-center shadow-glass-lg border-2 border-white transition-transform hover:scale-105"
         >
-          <MessageCircle className="w-6 h-6" />
+          <OfficialWhatsAppIcon className="w-7 h-7" />
         </a>
 
-        {/* Sleek Circular Pulsing/Beeping AI Assistant Orb */}
-        <div className="relative group flex items-center justify-center">
-          {/* Hover Tooltip */}
-          {!open && (
-            <span className="pointer-events-none hidden sm:inline-flex items-center px-3 py-1.5 rounded-full bg-navy text-white text-[11px] font-bold shadow-glass-lg whitespace-nowrap absolute right-16 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all">
-              Ask KIZLAB AI
-            </span>
+        {/* Live Customer Support Button + Proactive Greeting Callout */}
+        <div className="relative flex items-center justify-end gap-3">
+          {showCallout && !open && (
+            <div
+              onClick={() => setOpen(true)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => e.key === 'Enter' && setOpen(true)}
+              className="max-w-[235px] sm:max-w-[265px] rounded-2xl bg-white/95 backdrop-blur-xl shadow-glass-lg border border-navy/15 px-3.5 py-2.5 cursor-pointer hover:border-crimson transition-all"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse shrink-0" />
+                  <span className="text-[11px] font-extrabold text-navy">{copy.calloutTitle}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={dismissCallout}
+                  aria-label="Dismiss greeting"
+                  className="text-slate-400 hover:text-navy p-0.5 -mt-0.5 -mr-1"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+              <p className="mt-1 text-[11px] text-slate-600 leading-snug">{copy.calloutBody}</p>
+            </div>
           )}
-          {/* Radar Beeping Ring */}
-          <span className="pointer-events-none absolute inset-0 rounded-full bg-crimson/55 animate-ai-beep" />
-          <button
-            type="button"
-            onClick={() => setOpen((o) => !o)}
-            aria-label={dict.ai.title}
-            title={dict.ai.title}
-            className="relative w-[58px] h-[58px] rounded-full bg-gradient-to-br from-crimson via-crimson to-navy hover:from-crimson-dark hover:to-navy text-white flex items-center justify-center shadow-glass-lg border-2 border-white transition-transform hover:scale-105"
-          >
-            {open ? <X className="w-6 h-6" /> : <KizlabAiOrbIcon className="w-8 h-8" />}
-            {/* Live status pulse dot */}
-            <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-coral border-2 border-white animate-pulse" />
-          </button>
+
+          <div className="relative flex items-center justify-center shrink-0">
+            <span className="pointer-events-none absolute inset-0 rounded-full bg-crimson/50 animate-ai-beep" />
+            <button
+              type="button"
+              onClick={() => setOpen((o) => !o)}
+              aria-label={copy.title}
+              title={copy.title}
+              className="relative w-[56px] h-[56px] rounded-full bg-gradient-to-br from-crimson to-navy hover:from-crimson-dark hover:to-navy text-white flex items-center justify-center shadow-glass-lg border-2 border-white transition-transform hover:scale-105"
+            >
+              {open ? <X className="w-6 h-6" /> : <Headphones className="w-6 h-6" />}
+              <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#25D366] border-2 border-white" />
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Glassmorphic AI Receptionist Drawer */}
+      {/* Glassmorphic Live Support Drawer */}
       {open && (
         <div className="fixed bottom-24 right-4 sm:right-5 z-50 w-[calc(100vw-2rem)] sm:w-[400px] h-[530px] max-h-[75vh] rounded-3xl bg-white/95 backdrop-blur-xl shadow-glass-lg border border-navy/15 flex flex-col overflow-hidden">
           {/* Header */}
           <div className="px-5 py-4 bg-navy text-white flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-crimson to-navy border border-coral/40 flex items-center justify-center shadow-sm">
-                <KizlabAiOrbIcon className="w-6 h-6 text-white" />
+              <div className="relative w-10 h-10 rounded-full bg-crimson flex items-center justify-center shadow-sm">
+                <Headphones className="w-5 h-5 text-white" />
+                <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-[#25D366] border-2 border-navy" />
               </div>
               <div>
-                <h3 className="text-sm font-extrabold leading-tight">{dict.ai.title}</h3>
-                <p className="text-[11px] text-coral">{dict.ai.subtitle}</p>
+                <h3 className="text-sm font-extrabold leading-tight">{copy.title}</h3>
+                <p className="text-[11px] text-coral flex items-center gap-1.5">{copy.status}</p>
               </div>
             </div>
             <button
@@ -204,7 +251,7 @@ export default function AIReceptionist() {
                 className={`flex flex-col ${m.role === 'user' ? 'items-end' : 'items-start'}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-wrap ${
+                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed whitespace-pre-wrap ${
                     m.role === 'user'
                       ? 'bg-navy text-white rounded-br-sm'
                       : 'bg-white text-navy border border-navy/10 shadow-sm rounded-bl-sm'
@@ -230,7 +277,7 @@ export default function AIReceptionist() {
             {loading && (
               <div className="flex items-center gap-2 text-xs text-crimson px-2 font-semibold">
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                <span>KIZLAB AI is typing...</span>
+                <span>{copy.typing}</span>
               </div>
             )}
             <div ref={endRef} />
@@ -265,7 +312,7 @@ export default function AIReceptionist() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={dict.ai.placeholder}
-              className="flex-1 px-3.5 py-2.5 rounded-xl bg-surface border border-navy/15 text-xs text-navy focus:outline-none focus:ring-2 focus:ring-crimson/40"
+              className="flex-1 px-3.5 py-2.5 rounded-xl bg-surface border border-navy/15 text-xs sm:text-sm text-navy focus:outline-none focus:ring-2 focus:ring-crimson/40"
             />
             <button
               type="submit"

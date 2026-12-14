@@ -174,7 +174,7 @@ export default function Footer() {
               href="https://aklon.tech"
               target="_blank"
               rel="noreferrer"
-              className="font-bold text-coral hover:text-white underline underline-offset-4 transition-colors"
+              className="font-bold text-coral hover:text-white transition-colors"
             >
               AKLON
             </a>

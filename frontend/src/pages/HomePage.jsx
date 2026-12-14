@@ -250,7 +250,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-surface overflow-x-hidden">
       {/* 1. 5-IMAGE AUTO-SLIDING EDITORIAL HERO (3-SECOND INTERVAL) */}
-      <section className="relative bg-navy text-white overflow-hidden">
+      <section className="relative bg-navy text-white overflow-hidden min-h-[390px] sm:min-h-[470px] lg:min-h-[520px] flex items-center">
         {/* Background Crossfading Clinical Photographs */}
         <div className="absolute inset-0">
           {HERO_SLIDES.map((slide, idx) => (
@@ -258,21 +258,22 @@ export default function HomePage() {
               key={slide.image}
               src={slide.image}
               alt={slide.caption}
-              className={`absolute inset-0 w-full h-full object-cover object-top sm:object-center transition-opacity duration-1000 ${
+              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
                 idx === heroIndex ? 'opacity-100' : 'opacity-0'
               }`}
             />
           ))}
-          <div className="absolute inset-0 bg-gradient-to-b from-navy/75 via-navy/65 to-navy/85 sm:bg-gradient-to-r sm:from-navy/90 sm:via-navy/72 sm:to-navy/35" />
+          {/* Light, balanced scrim so the clinical photos remain bright & clearly visible */}
+          <div className="absolute inset-0 bg-gradient-to-t from-navy/65 via-navy/25 to-navy/10 sm:bg-gradient-to-r sm:from-navy/65 sm:via-navy/30 sm:to-transparent" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24 lg:py-28">
-          <div className="max-w-2xl space-y-6">
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.1] text-white">
+        <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+          <div className="max-w-xl space-y-5">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.1] text-white drop-shadow-[0_2px_10px_rgba(15,23,42,0.55)]">
               {dict.hero.title}
             </h1>
 
-            <p className="text-sm sm:text-base lg:text-lg text-slate-200 leading-relaxed">
+            <p className="text-sm sm:text-base lg:text-lg text-white/95 leading-relaxed drop-shadow-[0_1px_6px_rgba(15,23,42,0.6)]">
               {dict.hero.subtitle}
             </p>
 
