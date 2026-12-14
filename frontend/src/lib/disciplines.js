@@ -52,5 +52,8 @@ export const CONTACT_INFO = {
   whatsappHref: 'https://wa.me/256752195921',
   email: 'info@kizlabug.com',
   emailHref: 'mailto:info@kizlabug.com',
+  address: 'Gabula Road, Jinja City, Uganda',
+  mapEmbedUrl: 'https://maps.google.com/maps?q=Gabula+Road,+Jinja,+Uganda&t=&z=16&ie=UTF8&iwloc=&output=embed',
+  mapDirectionsUrl: 'https://www.google.com/maps/search/?api=1&query=Gabula+Road,+Jinja,+Uganda',
   regions: ['Uganda', 'Democratic Republic of the Congo (DRC)', 'South Sudan'],
 };

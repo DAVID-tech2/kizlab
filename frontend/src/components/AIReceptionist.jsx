@@ -1,8 +1,33 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bot, Loader2, MessageCircle, Send, X } from 'lucide-react';
+import { Loader2, MessageCircle, Send, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { API_BASE_URL } from '../lib/firebase';
 import { CONTACT_INFO } from '../lib/disciplines';
+
+function KizlabAiOrbIcon({ className = 'w-7 h-7' }) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
+      {/* Outer sleek orbit ring */}
+      <circle cx="20" cy="20" r="15.5" stroke="currentColor" strokeOpacity="0.32" strokeWidth="1.5" strokeDasharray="4 3" />
+      {/* Chat / assistant silhouette halo */}
+      <path
+        d="M20 7.5C12.82 7.5 7 12.65 7 19C7 22.05 8.35 24.82 10.55 26.86L9.4 31.6L14.45 29.75C16.17 30.24 18.04 30.5 20 30.5C27.18 30.5 33 25.35 33 19C33 12.65 27.18 7.5 20 7.5Z"
+        fill="currentColor"
+        fillOpacity="0.16"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      {/* Crisp 4-point AI star core */}
+      <path
+        d="M20 12.2L21.65 17.35L26.8 19L21.65 20.65L20 25.8L18.35 20.65L13.2 19L18.35 17.35L20 12.2Z"
+        fill="currentColor"
+      />
+      {/* Secondary micro-spark */}
+      <circle cx="26.5" cy="13.2" r="1.5" fill="#FDA4AF" />
+    </svg>
+  );
+}
 
 export default function AIReceptionist() {
   const { language, dict } = useLanguage();
@@ -95,24 +120,31 @@ export default function AIReceptionist() {
           rel="noreferrer"
           aria-label="WhatsApp KIZLAB"
           title={`WhatsApp: ${CONTACT_INFO.whatsappDisplay}`}
-          className="w-13 h-13 sm:w-14 sm:h-14 w-[52px] h-[52px] rounded-full bg-navy hover:bg-crimson text-white flex items-center justify-center shadow-glass-lg border border-white/20 transition-all hover:scale-105"
+          className="w-[52px] h-[52px] rounded-full bg-navy hover:bg-crimson text-white flex items-center justify-center shadow-glass-lg border-2 border-white/80 transition-all hover:scale-105"
         >
           <MessageCircle className="w-6 h-6" />
         </a>
 
-        {/* Circular Beeping/Pulsing AI Receptionist Button */}
-        <div className="relative flex items-center justify-center">
-          <span className="pointer-events-none absolute inset-0 rounded-full bg-crimson/50 animate-ai-beep" />
+        {/* Sleek Circular Pulsing/Beeping AI Assistant Orb */}
+        <div className="relative group flex items-center justify-center">
+          {/* Hover Tooltip */}
+          {!open && (
+            <span className="pointer-events-none hidden sm:inline-flex items-center px-3 py-1.5 rounded-full bg-navy text-white text-[11px] font-bold shadow-glass-lg whitespace-nowrap absolute right-16 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all">
+              Ask KIZLAB AI
+            </span>
+          )}
+          {/* Radar Beeping Ring */}
+          <span className="pointer-events-none absolute inset-0 rounded-full bg-crimson/55 animate-ai-beep" />
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-label={dict.ai.title}
             title={dict.ai.title}
-            className="relative w-[56px] h-[56px] rounded-full bg-crimson hover:bg-crimson-dark text-white flex items-center justify-center shadow-glass-lg border-2 border-white transition-transform hover:scale-105"
+            className="relative w-[58px] h-[58px] rounded-full bg-gradient-to-br from-crimson via-crimson to-navy hover:from-crimson-dark hover:to-navy text-white flex items-center justify-center shadow-glass-lg border-2 border-white transition-transform hover:scale-105"
           >
-            {open ? <X className="w-6 h-6" /> : <Bot className="w-6 h-6" />}
+            {open ? <X className="w-6 h-6" /> : <KizlabAiOrbIcon className="w-8 h-8" />}
             {/* Live status pulse dot */}
-            <span className="absolute top-0.5 right-0.5 w-3 h-3 rounded-full bg-coral border-2 border-crimson animate-pulse" />
+            <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-coral border-2 border-white animate-pulse" />
           </button>
         </div>
       </div>
@@ -123,8 +155,8 @@ export default function AIReceptionist() {
           {/* Header */}
           <div className="px-5 py-4 bg-navy text-white flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-crimson flex items-center justify-center shadow-sm">
-                <Bot className="w-5 h-5 text-white" />
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-crimson to-navy border border-coral/40 flex items-center justify-center shadow-sm">
+                <KizlabAiOrbIcon className="w-6 h-6 text-white" />
               </div>
               <div>
                 <h3 className="text-sm font-extrabold leading-tight">{dict.ai.title}</h3>

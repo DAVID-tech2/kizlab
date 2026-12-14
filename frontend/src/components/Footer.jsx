@@ -155,6 +155,9 @@ export default function Footer() {
                   <span>{CONTACT_INFO.email}</span>
                 </a>
               </li>
+              <li className="pt-1 text-xs text-slate-300">
+                <strong className="text-white">HQ:</strong> {CONTACT_INFO.address}
+              </li>
             </ul>
           </div>
         </div>

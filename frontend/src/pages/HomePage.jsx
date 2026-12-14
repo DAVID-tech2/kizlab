@@ -47,17 +47,28 @@ const HERO_SLIDES = [
 ];
 
 const TRUSTED_INSTITUTIONS = [
-  'Kampala Regional Referral Hospital',
-  'Makerere Clinical Research Lab',
-  'Nsambya Diagnostic Centre',
-  'Mbarara Medical Laboratories',
-  'Goma Central Surgical Clinic',
-  'Juba Maternal & Child Hospital',
-  'Entebbe Public Health Institute',
-  'Jinja Specialist Medical Centre',
-  'Bukavu Reference Laboratory',
-  'Lira Biomedical Diagnostics',
+  { name: 'Jinja Regional Referral Hospital', abbr: 'JRRH', city: 'Jinja, Uganda', style: 'cross' },
+  { name: 'Makerere Clinical Research Lab', abbr: 'MCRL', city: 'Kampala, Uganda', style: 'crest' },
+  { name: 'Nsambya Diagnostic Centre', abbr: 'NDC', city: 'Kampala, Uganda', style: 'shield' },
+  { name: 'Mbarara Medical Laboratories', abbr: 'MML', city: 'Mbarara, Uganda', style: 'flask' },
+  { name: 'Goma Central Surgical Clinic', abbr: 'GCSC', city: 'Goma, DRC', style: 'cross' },
+  { name: 'Juba Maternal & Child Hospital', abbr: 'JMCH', city: 'Juba, South Sudan', style: 'shield' },
+  { name: 'Entebbe Public Health Institute', abbr: 'EPHI', city: 'Entebbe, Uganda', style: 'crest' },
+  { name: 'Jinja Specialist Medical Centre', abbr: 'JSMC', city: 'Jinja, Uganda', style: 'flask' },
+  { name: 'Bukavu Reference Laboratory', abbr: 'BRL', city: 'Bukavu, DRC', style: 'crest' },
+  { name: 'Lira Biomedical Diagnostics', abbr: 'LBD', city: 'Lira, Uganda', style: 'shield' },
 ];
+
+function PartnerBadge({ abbr, style }) {
+  return (
+    <div className="w-10 h-10 rounded-xl bg-navy text-white flex items-center justify-center shrink-0 relative overflow-hidden border border-navy/15 shadow-sm">
+      <div className="absolute -bottom-2 -right-2 w-6 h-6 rounded-full bg-crimson/80" />
+      <span className="relative text-[10px] font-extrabold tracking-tight">
+        {style === 'cross' ? '+' : ''}{abbr.slice(0, 3)}
+      </span>
+    </div>
+  );
+}
 
 const TESTIMONIALS = [
   {
@@ -347,13 +358,17 @@ export default function HomePage() {
           </p>
         </div>
         <div className="relative overflow-hidden">
-          <div className="animate-marquee gap-6 px-3">
+          <div className="animate-marquee gap-5 px-3">
             {[...TRUSTED_INSTITUTIONS, ...TRUSTED_INSTITUTIONS].map((inst, i) => (
               <div
-                key={`${inst}-${i}`}
-                className="px-6 py-3.5 rounded-xl bg-surface border border-navy/10 text-sm font-bold text-navy whitespace-nowrap shadow-sm"
+                key={`${inst.name}-${i}`}
+                className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-surface border border-navy/10 whitespace-nowrap shadow-sm"
               >
-                {inst}
+                <PartnerBadge abbr={inst.abbr} style={inst.style} />
+                <div className="leading-tight">
+                  <div className="text-xs sm:text-sm font-extrabold text-navy">{inst.name}</div>
+                  <div className="text-[11px] font-semibold text-slate-500">{inst.city}</div>
+                </div>
               </div>
             ))}
           </div>
@@ -763,6 +778,31 @@ export default function HomePage() {
                     <div className="text-base font-extrabold text-navy truncate">{CONTACT_INFO.email}</div>
                   </div>
                 </a>
+
+                {/* Jinja City HQ Map Card */}
+                <div className="rounded-2xl bg-white border border-navy/10 shadow-glass overflow-hidden">
+                  <div className="px-4 py-3 flex items-center justify-between gap-2 border-b border-navy/10">
+                    <div>
+                      <div className="text-[11px] font-bold uppercase text-crimson">Headquarters Location</div>
+                      <div className="text-xs sm:text-sm font-extrabold text-navy">{CONTACT_INFO.address}</div>
+                    </div>
+                    <a
+                      href={CONTACT_INFO.mapDirectionsUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-xs font-bold text-crimson hover:text-crimson-dark shrink-0"
+                    >
+                      Directions →
+                    </a>
+                  </div>
+                  <iframe
+                    title="KIZLAB Location — Gabula Road, Jinja City, Uganda"
+                    src={CONTACT_INFO.mapEmbedUrl}
+                    className="w-full h-52 border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
               </div>
             </div>
 

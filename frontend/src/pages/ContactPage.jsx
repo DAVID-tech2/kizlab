@@ -98,8 +98,9 @@ export default function ContactPage() {
           </a>
 
           <div className="p-5 rounded-2xl bg-white border border-navy/10 shadow-glass space-y-3">
-            <div className="text-xs font-bold uppercase text-slate-500">{dict.contact.coverageLabel}</div>
-            <div className="flex flex-wrap gap-2">
+            <div className="text-xs font-bold uppercase text-crimson">Headquarters Address</div>
+            <div className="text-sm font-extrabold text-navy">{CONTACT_INFO.address}</div>
+            <div className="flex flex-wrap gap-2 pt-1">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy text-white text-xs font-bold">
                 <CountryFlag code="UG" className="w-4 h-3 rounded-[2px]" /> Uganda (HQ)
               </span>
@@ -110,6 +111,27 @@ export default function ContactPage() {
                 <CountryFlag code="SS" className="w-4 h-3 rounded-[2px]" /> South Sudan
               </span>
             </div>
+          </div>
+
+          <div className="rounded-2xl bg-white border border-navy/10 shadow-glass overflow-hidden">
+            <div className="px-5 py-3 flex items-center justify-between border-b border-navy/10">
+              <span className="text-xs font-extrabold text-navy">Find Us in Jinja City</span>
+              <a
+                href={CONTACT_INFO.mapDirectionsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-xs font-bold text-crimson hover:text-crimson-dark"
+              >
+                Open in Google Maps →
+              </a>
+            </div>
+            <iframe
+              title="KIZLAB Map — Gabula Road, Jinja City, Uganda"
+              src={CONTACT_INFO.mapEmbedUrl}
+              className="w-full h-64 border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
         </div>
 
