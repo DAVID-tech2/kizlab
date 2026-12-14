@@ -113,14 +113,14 @@ export default function AIReceptionist() {
     <>
       {/* Circular Floating Action Buttons (Bottom Right) */}
       <div className="fixed bottom-5 right-4 sm:right-5 z-40 flex flex-col items-center gap-3.5">
-        {/* Circular WhatsApp Button */}
+        {/* Circular WhatsApp Button (WhatsApp Green) */}
         <a
           href={CONTACT_INFO.whatsappHref}
           target="_blank"
           rel="noreferrer"
           aria-label="WhatsApp KIZLAB"
           title={`WhatsApp: ${CONTACT_INFO.whatsappDisplay}`}
-          className="w-[52px] h-[52px] rounded-full bg-navy hover:bg-crimson text-white flex items-center justify-center shadow-glass-lg border-2 border-white/80 transition-all hover:scale-105"
+          className="w-[54px] h-[54px] rounded-full bg-[#25D366] hover:bg-[#1EBE57] text-white flex items-center justify-center shadow-glass-lg border-2 border-white transition-all hover:scale-105"
         >
           <MessageCircle className="w-6 h-6" />
         </a>

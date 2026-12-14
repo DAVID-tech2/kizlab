@@ -4,7 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 
 const PILLARS = [
   {
-    image: '/hero/hero-1.jpg',
+    image: '/hero/hero-ug-1.jpg',
     title: 'Turnkey Laboratory Design & Equipment Sizing',
     points: [
       'Workflow-based clinical & molecular laboratory planning',
@@ -22,7 +22,7 @@ const PILLARS = [
     ],
   },
   {
-    image: '/hero/hero-2.jpg',
+    image: '/hero/hero-ug-2.jpg',
     title: 'On-Site Commissioning, Calibration & Training',
     points: [
       'Certified installation & factory calibration verification',

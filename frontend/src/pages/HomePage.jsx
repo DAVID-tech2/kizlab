@@ -25,11 +25,11 @@ import { CountryFlag } from '../components/CountryFlag';
 
 const HERO_SLIDES = [
   {
-    image: '/hero/hero-1.jpg',
+    image: '/hero/hero-ug-1.jpg',
     caption: 'Biosafety & Automated Clinical Diagnostics',
   },
   {
-    image: '/hero/hero-2.jpg',
+    image: '/hero/hero-ug-2.jpg',
     caption: 'Molecular PCR Calibration & Field Engineering',
   },
   {
@@ -47,25 +47,62 @@ const HERO_SLIDES = [
 ];
 
 const TRUSTED_INSTITUTIONS = [
-  { name: 'Jinja Regional Referral Hospital', abbr: 'JRRH', city: 'Jinja, Uganda', style: 'cross' },
-  { name: 'Makerere Clinical Research Lab', abbr: 'MCRL', city: 'Kampala, Uganda', style: 'crest' },
-  { name: 'Nsambya Diagnostic Centre', abbr: 'NDC', city: 'Kampala, Uganda', style: 'shield' },
-  { name: 'Mbarara Medical Laboratories', abbr: 'MML', city: 'Mbarara, Uganda', style: 'flask' },
-  { name: 'Goma Central Surgical Clinic', abbr: 'GCSC', city: 'Goma, DRC', style: 'cross' },
-  { name: 'Juba Maternal & Child Hospital', abbr: 'JMCH', city: 'Juba, South Sudan', style: 'shield' },
-  { name: 'Entebbe Public Health Institute', abbr: 'EPHI', city: 'Entebbe, Uganda', style: 'crest' },
-  { name: 'Jinja Specialist Medical Centre', abbr: 'JSMC', city: 'Jinja, Uganda', style: 'flask' },
-  { name: 'Bukavu Reference Laboratory', abbr: 'BRL', city: 'Bukavu, DRC', style: 'crest' },
-  { name: 'Lira Biomedical Diagnostics', abbr: 'LBD', city: 'Lira, Uganda', style: 'shield' },
+  { name: 'Jinja Regional Referral Hospital', city: 'Jinja, Uganda', logo: 'shield-cross', color: '#BE123C' },
+  { name: 'Makerere Clinical Research Lab', city: 'Kampala, Uganda', logo: 'dna-helix', color: '#0F172A' },
+  { name: 'Nsambya Diagnostic Centre', city: 'Kampala, Uganda', logo: 'pulse-heart', color: '#BE123C' },
+  { name: 'Mbarara Medical Laboratories', city: 'Mbarara, Uganda', logo: 'lab-flask', color: '#0F172A' },
+  { name: 'Goma Central Surgical Clinic', city: 'Goma, DRC', logo: 'medical-star', color: '#BE123C' },
+  { name: 'Juba Maternal & Child Hospital', city: 'Juba, South Sudan', logo: 'shield-cross', color: '#0F172A' },
+  { name: 'Entebbe Public Health Institute', city: 'Entebbe, Uganda', logo: 'microscope', color: '#BE123C' },
+  { name: 'Jinja Specialist Medical Centre', city: 'Jinja, Uganda', logo: 'pulse-heart', color: '#0F172A' },
+  { name: 'Bukavu Reference Laboratory', city: 'Bukavu, DRC', logo: 'lab-flask', color: '#BE123C' },
+  { name: 'Lira Biomedical Diagnostics', city: 'Lira, Uganda', logo: 'dna-helix', color: '#0F172A' },
 ];
 
-function PartnerBadge({ abbr, style }) {
+function PartnerLogo({ logo, color }) {
   return (
-    <div className="w-10 h-10 rounded-xl bg-navy text-white flex items-center justify-center shrink-0 relative overflow-hidden border border-navy/15 shadow-sm">
-      <div className="absolute -bottom-2 -right-2 w-6 h-6 rounded-full bg-crimson/80" />
-      <span className="relative text-[10px] font-extrabold tracking-tight">
-        {style === 'cross' ? '+' : ''}{abbr.slice(0, 3)}
-      </span>
+    <div
+      className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 bg-white border border-navy/10 shadow-sm"
+      aria-hidden="true"
+    >
+      {logo === 'shield-cross' && (
+        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
+          <path d="M18 3L6 8V17C6 24.5 11.1 30.8 18 33C24.9 30.8 30 24.5 30 17V8L18 3Z" fill={color} fillOpacity="0.12" stroke={color} strokeWidth="2" />
+          <path d="M18 11V23M12 17H24" stroke={color} strokeWidth="2.8" strokeLinecap="round" />
+        </svg>
+      )}
+      {logo === 'dna-helix' && (
+        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
+          <path d="M11 6C11 13 25 13 25 18C25 23 11 23 11 30" stroke={color} strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M25 6C25 13 11 13 11 18C11 23 25 23 25 30" stroke="#BE123C" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M13 10H23M13 26H23" stroke={color} strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      )}
+      {logo === 'pulse-heart' && (
+        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
+          <circle cx="18" cy="18" r="14" fill={color} fillOpacity="0.1" stroke={color} strokeWidth="1.8" />
+          <path d="M7 18H13L15.5 11.5L19.5 24.5L22 18H29" stroke={color} strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )}
+      {logo === 'lab-flask' && (
+        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
+          <path d="M14 6H22M15 6V14L8.5 26.5C7.8 27.8 8.7 29.5 10.2 29.5H25.8C27.3 29.5 28.2 27.8 27.5 26.5L21 14V6" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M11.5 22.5H24.5L26.8 27.2C27 27.7 26.7 28.5 26 28.5H10C9.3 28.5 9 27.7 9.2 27.2L11.5 22.5Z" fill={color} fillOpacity="0.22" />
+        </svg>
+      )}
+      {logo === 'medical-star' && (
+        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
+          <circle cx="18" cy="18" r="14" stroke={color} strokeWidth="1.8" fill={color} fillOpacity="0.08" />
+          <path d="M18 8V28M9.3 13L26.7 23M26.7 13L9.3 23" stroke={color} strokeWidth="2.4" strokeLinecap="round" />
+        </svg>
+      )}
+      {logo === 'microscope' && (
+        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
+          <path d="M15 7L20 12L15 17L10 12L15 7Z" fill={color} fillOpacity="0.18" stroke={color} strokeWidth="1.8" />
+          <path d="M18 14C23 14 26 17.5 26 22.5C26 26 23 28.5 18 28.5H9" stroke={color} strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M11 23H20" stroke="#BE123C" strokeWidth="2.2" strokeLinecap="round" />
+        </svg>
+      )}
     </div>
   );
 }
@@ -364,7 +401,7 @@ export default function HomePage() {
                 key={`${inst.name}-${i}`}
                 className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-surface border border-navy/10 whitespace-nowrap shadow-sm"
               >
-                <PartnerBadge abbr={inst.abbr} style={inst.style} />
+                <PartnerLogo logo={inst.logo} color={inst.color} />
                 <div className="leading-tight">
                   <div className="text-xs sm:text-sm font-extrabold text-navy">{inst.name}</div>
                   <div className="text-[11px] font-semibold text-slate-500">{inst.city}</div>
@@ -413,9 +450,9 @@ export default function HomePage() {
               <div className="rounded-3xl bg-navy text-white overflow-hidden shadow-glass-lg border border-navy/20">
                 <div className="h-44 overflow-hidden relative">
                   <img
-                    src="/hero/hero-2.jpg"
+                    src="/hero/hero-ug-2.jpg"
                     alt="KIZLAB Global Clinical Alliance"
-                    className="w-full h-full object-cover opacity-80"
+                    className="w-full h-full object-cover opacity-85"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent" />
                 </div>
@@ -463,6 +500,63 @@ export default function HomePage() {
               <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
                 Our mission centers on long-term local empowerment: we train hospital laboratory technologists and biomedical teams to operate, calibrate, and maintain life-saving equipment with maximum clinical uptime.
               </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5B. MESSAGE FROM THE CEO — MR. KIZZA ISMA KINYIRI */}
+      <section className="py-16 bg-surface border-b border-navy/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl bg-white border border-navy/10 shadow-glass overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+            {/* CEO Portrait */}
+            <div className="lg:col-span-5 relative h-[380px] sm:h-[440px] lg:h-full min-h-[380px] bg-navy">
+              <img
+                src="/ceo-kizza-isma.jpg"
+                alt="Mr. Kizza Isma Kinyiri — Chief Executive Officer, KIZLAB"
+                className="w-full h-full object-cover object-top"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/95 via-navy/60 to-transparent p-6 text-white">
+                <p className="text-xs font-extrabold uppercase tracking-widest text-coral">
+                  Founder &amp; Chief Executive Officer
+                </p>
+                <h3 className="text-xl font-extrabold mt-0.5">Mr. Kizza Isma Kinyiri</h3>
+              </div>
+            </div>
+
+            {/* Executive Message */}
+            <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 space-y-5">
+              <p className="text-xs font-extrabold uppercase tracking-widest text-crimson">
+                Leadership &amp; Vision
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-navy leading-tight">
+                A Message from Our Chief Executive Officer
+              </h2>
+              <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+                <p>
+                  “When we founded <strong>KIZLAB</strong> in 2026 right here on Gabula Road in Jinja City, Uganda, our goal was clear: every hospital, clinic, diagnostic laboratory, and university in our region deserves dependable access to certified biomedical equipment, quality laboratory chemicals, and responsive technical engineering.”
+                </p>
+                <p>
+                  “Healthcare teams should never have to choose between international quality and local reliability. By partnering directly with leading ISO 13485 and CE-certified manufacturers and investing in hands-on installation, calibration, and spare-parts support from our Uganda headquarters, we ensure that every system we supply across Uganda—and deliver to our institutional partners in the Democratic Republic of the Congo and South Sudan—performs with lasting precision.”
+                </p>
+                <p>
+                  “Thank you for trusting KIZLAB as your partner in strengthening clinical care and scientific excellence.”
+                </p>
+              </div>
+              <div className="pt-4 border-t border-navy/10 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <p className="text-base font-extrabold text-navy">Mr. Kizza Isma Kinyiri</p>
+                  <p className="text-xs font-semibold text-crimson">
+                    Chief Executive Officer, KIZLAB · Jinja City, Uganda
+                  </p>
+                </div>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-navy hover:bg-crimson text-white text-xs font-bold transition-colors"
+                >
+                  Connect with Our Team <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>

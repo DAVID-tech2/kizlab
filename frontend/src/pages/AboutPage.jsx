@@ -35,12 +35,12 @@ export default function AboutPage() {
             desc: 'We curate instruments engineered for demanding hospital workloads, stable calibration, and long-term spare parts availability.',
           },
           {
-            image: '/hero/hero-1.jpg',
+            image: '/hero/hero-ug-1.jpg',
             title: 'Verified Regulatory Standards',
             desc: 'Equipment aligned with ISO 13485, CE Marking, EN 12469, and international biosafety benchmarks.',
           },
           {
-            image: '/hero/hero-2.jpg',
+            image: '/hero/hero-ug-2.jpg',
             title: 'Local Engineering Ownership',
             desc: 'From our Uganda headquarters, our specialists support installation, operator training, calibration, and preventive maintenance.',
           },

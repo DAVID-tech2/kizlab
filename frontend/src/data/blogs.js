@@ -6,7 +6,7 @@ export const BLOG_POSTS = [
     date: 'November 18, 2026',
     readTime: '5 min read',
     author: 'KIZLAB Biomedical Desk',
-    image: '/hero/hero-1.jpg',
+    image: '/hero/hero-ug-1.jpg',
     excerpt:
       'Understanding HEPA vs. ULPA filtration, inflow velocity calibration, and room airflow clearances before installing a Class II A2 cabinet in high-throughput diagnostic labs.',
     content: [
@@ -57,7 +57,7 @@ export const BLOG_POSTS = [
     date: 'September 24, 2026',
     readTime: '5 min read',
     author: 'KIZLAB Biomedical Desk',
-    image: '/hero/hero-2.jpg',
+    image: '/hero/hero-ug-2.jpg',
     excerpt:
       'How unidirectional three-room zoning, dedicated pipettes, and PCR workstations prevent amplicon carryover and deliver reliable diagnostic results.',
     content: [
