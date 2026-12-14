@@ -32,12 +32,12 @@ const BASELINE_KB = [
   },
   {
     id: 'kizlab-regions',
-    title: 'Regional Coverage: Uganda, DRC & South Sudan',
+    title: 'Uganda Headquarters & Cross-Border Supply (DRC & South Sudan)',
     topic: 'regions',
     content:
-      'KIZLAB operates across three core East & Central African markets: Uganda (Kampala hub, nationwide hospital & lab support), Democratic Republic of the Congo (eastern & central DRC clinical supply, French-speaking support, cross-border logistics via Mpondwe/Bunagana/Goma corridors), and South Sudan (Juba & regional health facilities, NGO & referral hospital procurement via Nimule corridor).',
+      'KIZLAB has its sole main branch and headquarters in Uganda (Kampala), with nationwide hospital & laboratory delivery and biomedical support across Uganda. KIZLAB does not have physical branches in DRC or South Sudan; instead, we coordinate direct cross-border institutional supply, export logistics, and delivery from our Uganda headquarters to clients in the Democratic Republic of the Congo (Goma, Bukavu, Lubumbashi, Kinshasa) and South Sudan (Juba and regional facilities via the Nimule corridor).',
     regions: ['Uganda', 'DRC', 'South Sudan'],
-    tags: ['uganda', 'kampala', 'drc', 'congo', 'goma', 'kinshasa', 'south sudan', 'juba', 'delivery', 'shipping'],
+    tags: ['uganda', 'kampala', 'drc', 'congo', 'goma', 'kinshasa', 'south sudan', 'juba', 'delivery', 'shipping', 'branch'],
   },
 ];
 

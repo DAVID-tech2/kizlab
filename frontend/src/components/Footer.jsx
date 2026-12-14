@@ -27,15 +27,13 @@ export default function Footer() {
             </div>
             <p className="text-sm text-white/75 leading-relaxed">{dict.footer.desc}</p>
             <div className="flex flex-wrap gap-2 pt-1">
-              {['Uganda', 'DRC', 'South Sudan'].map((r) => (
-                <span
-                  key={r}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/10 text-tint border border-aqua/30"
-                >
-                  <MapPin className="w-3 h-3 text-aqua" />
-                  {r}
-                </span>
-              ))}
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-aqua/20 text-aqua border border-aqua/40">
+                <MapPin className="w-3 h-3" />
+                HQ: Uganda (Main Branch)
+              </span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/10 text-tint border border-white/15">
+                Supplying DRC &amp; South Sudan
+              </span>
             </div>
           </div>
 

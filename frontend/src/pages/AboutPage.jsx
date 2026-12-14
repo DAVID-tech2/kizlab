@@ -15,13 +15,13 @@ export default function AboutPage() {
           />
           <div>
             <p className="text-xs font-extrabold uppercase tracking-widest text-aqua">
-              {dict.nav.about} KIZLAB
+              {dict.nav.about}
             </p>
             <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold">
-              Elevating Clinical &amp; Laboratory Infrastructure Across East &amp; Central Africa
+              Uganda’s Dedicated Biomedical Equipment &amp; Laboratory Solutions Partner
             </h1>
             <p className="mt-3 text-sm sm:text-base text-white/75 max-w-3xl">
-              KIZLAB unites certified biomedical equipment supply, laboratory chemicals, clinical gadgets, and full-lifecycle field engineering for healthcare institutions across Uganda, the Democratic Republic of the Congo, and South Sudan.
+              Operating from our sole headquarters and branch in Uganda, KIZLAB supplies certified medical devices, laboratory chemicals, clinical gadgets, and full-lifecycle biomedical support across Uganda, while also fulfilling cross-border institutional supply orders to the Democratic Republic of the Congo and South Sudan.
             </p>
           </div>
         </div>
@@ -41,8 +41,8 @@ export default function AboutPage() {
           },
           {
             icon: Award,
-            title: 'Local Engineering Ownership',
-            desc: 'Our biomedical engineers stay engaged well beyond delivery—supporting installation, operator training, and preventive maintenance.',
+            title: 'Full-Lifecycle Ownership',
+            desc: 'From our Uganda base, our specialists stay engaged beyond delivery—supporting installation, operator training, and preventive maintenance.',
           },
         ].map((item) => {
           const Icon = item.icon;
@@ -63,10 +63,10 @@ export default function AboutPage() {
           <h2 className="text-2xl font-extrabold text-navy">Our Commitment to Institutional Buyers</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-navy/80">
             {[
-              'Transparent, itemized institutional quotations',
-              'Full manufacturer warranty backed by local technicians',
-              'Multilingual support in English, Français, and Türkçe',
-              'Cross-border delivery to Uganda, DRC & South Sudan',
+              'Headquartered in Uganda with nationwide delivery & workshop support',
+              'Reliable cross-border export & supply to DRC and South Sudan',
+              'Transparent, itemized institutional quotations & OEM warranties',
+              'Multilingual support in English, Türkçe, and Français',
             ].map((pt) => (
               <div key={pt} className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-medical shrink-0 mt-0.5" />
